@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//JackyskiShop//Atelier des champions//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:atelier-des-champions-20270130@jackyskishop
+DTSTAMP:20261204T090000Z
+DTSTART;VALUE=DATE:20270130
+DTEND;VALUE=DATE:20270131
+SUMMARY:L'Atelier des champions · JackyskiShop
+LOCATION:Boutique JackyskiShop\, Avoriaz
+DESCRIPTION:Diagnostic gratuit de vos skis (fartage\, carres\, réglage DIN). Apportez vos skis et vos fixations. Horaires précisés dans l'email de rappel.
+END:VEVENT
+END:VCALENDAR
