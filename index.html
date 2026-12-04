@@ -3,185 +3,185 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Atelier des champions · JackyskiShop · 30 janvier 2027</title>
-  <meta name="description" content="Samedi 30 janvier 2027 : diagnostic gratuit de votre matériel de ski à la boutique JackyskiShop, Avoriaz.">
-  <style>
-    :root {
-      --nuit: #0b2a45;
-      --glace: #e8f3fa;
-      --rouge: #c8283d;
-      --texte: #16212b;
-      --gris: #5b6b78;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      color: var(--texte);
-      line-height: 1.6;
-      background: #fff;
-    }
-    .bandeau {
-      background: #fff6d6;
-      color: #5c4a00;
-      text-align: center;
-      font-size: .85rem;
-      padding: .5rem 1rem;
-    }
-    header.hero {
-      background: linear-gradient(160deg, var(--nuit), #1c5683);
-      color: #fff;
-      padding: 3.5rem 1.25rem 4rem;
-      text-align: center;
-    }
-    .marque { font-weight: 800; letter-spacing: .04em; font-size: 1.1rem; margin-bottom: 2rem; }
-    .marque span { color: #ffb3bd; }
-    h1 { font-size: clamp(2rem, 6vw, 3.4rem); line-height: 1.1; margin: 0 0 1rem; }
-    .date { font-size: 1.15rem; margin-bottom: 2rem; opacity: .95; }
-    .btn {
-      display: inline-block;
-      background: var(--rouge);
-      color: #fff;
-      text-decoration: none;
-      font-weight: 700;
-      padding: .9rem 1.8rem;
-      border-radius: 999px;
-    }
-    .btn:hover, .btn:focus { background: #a81f31; }
-    main { max-width: 860px; margin: 0 auto; padding: 0 1.25rem; }
-    section { padding: 3rem 0 1rem; }
-    h2 { color: var(--nuit); font-size: 1.7rem; margin: 0 0 1rem; }
-    .grille { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
-    .carte { background: var(--glace); border-radius: 14px; padding: 1.25rem; }
-    .carte h3 { margin: 0 0 .5rem; color: var(--nuit); font-size: 1.05rem; }
-    .carte p { margin: 0; font-size: .95rem; }
-    .infos { list-style: none; padding: 0; margin: 0; }
-    .infos li { padding: .6rem 0; border-bottom: 1px solid #dde6ec; }
-    .infos strong { color: var(--nuit); }
-    #inscription { background: var(--glace); border-radius: 18px; padding: 1.75rem 1.25rem; margin: 3rem 0; }
-    #cadre-formulaire iframe { width: 100%; min-height: 560px; border: 0; background: #fff; border-radius: 12px; }
-    .attente {
-      background: #fff;
-      border: 2px dashed #9db5c6;
-      border-radius: 12px;
-      padding: 1.25rem;
-      color: var(--gris);
-      font-size: .95rem;
-    }
-    .mention { font-size: .85rem; color: var(--gris); margin-top: 1rem; }
-    footer { background: var(--nuit); color: #cfe0ec; padding: 2rem 1.25rem; font-size: .9rem; text-align: center; }
-    footer a { color: #fff; }
-    :focus-visible { outline: 3px solid #ffb703; outline-offset: 2px; }
-  </style>
+  <title>L'Atelier des champions · JackyskiShop · 30 janvier 2027</title>
+  <meta name="description" content="Samedi 30 janvier 2027 : diagnostic gratuit de votre matériel de ski par l'atelier JackyskiShop, à Avoriaz. Inscrivez-vous.">
+  <meta name="theme-color" content="#10263e">
+  <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
-  <div class="bandeau">
+  <a class="skip-link" href="#inscription">Aller à l'inscription</a>
+
+  <!-- Symboles réutilisables -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="logo" viewBox="0 0 230 96">
+        <path d="M70 30 L96 8 L108 20 L122 4 L150 30" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="8" y="58" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="700" font-size="44" fill="currentColor">Jackyski</text>
+        <text x="138" y="90" font-family="Manrope, 'Segoe UI', system-ui, sans-serif" font-weight="800" font-size="26" fill="currentColor">Shop</text>
+      </symbol>
+      <symbol id="i-fleche" viewBox="0 0 24 24"><path d="M4 12h15M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-calendrier" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 10h17M8 3v4M16 3v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+      <symbol id="i-lieu" viewBox="0 0 24 24"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.4" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-diagnostic" viewBox="0 0 48 48"><circle cx="21" cy="21" r="12" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M30 30l11 11M16 21l4 4 7-8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-skis" viewBox="0 0 48 48"><path d="M10 6l28 36M38 6L10 42" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M8 9l3-3M40 9l-3-3" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+      <symbol id="i-montagne" viewBox="0 0 48 48"><path d="M4 38l13-21 7 11 6-8 14 18z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></symbol>
+      <symbol id="i-etiquette" viewBox="0 0 48 48"><path d="M24 6h16a2 2 0 0 1 2 2v16L26 40a3 3 0 0 1-4 0L8 26a3 3 0 0 1 0-4z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><circle cx="34" cy="14" r="2.6" fill="currentColor"/></symbol>
+    </defs>
+  </svg>
+
+  <div class="bandeau-exercice">
     Exercice pédagogique (Sorbonne, M2 Marketing digital) : cet événement est fictif et aucun achat n'est possible.
   </div>
 
-  <header class="hero">
-    <div class="marque">JACKYSKI<span>SHOP</span> · Avoriaz</div>
-    <h1>L'Atelier des champions</h1>
-    <p class="date">Samedi 30 janvier 2027 · en boutique, à Avoriaz</p>
-    <a class="btn" href="#inscription">Je m'inscris</a>
+  <header class="hero" id="haut">
+    <div class="hero__art" id="hero-art" role="img" aria-label="Chalet de montagne enneigé au coucher du soleil (illustration provisoire)"></div>
+
+    <div class="entete">
+      <a class="logo" href="#haut" aria-label="JackyskiShop, retour en haut de la page">
+        <svg viewBox="0 0 230 96" aria-hidden="true"><use href="#logo"/></svg>
+      </a>
+      <nav class="nav" aria-label="Navigation de la page">
+        <a href="#evenement">L'événement</a>
+        <a href="#infos">Infos pratiques</a>
+      </nav>
+    </div>
+
+    <div class="hero__contenu">
+      <p class="surtitre">Événement en boutique · Avoriaz</p>
+      <h1>
+        L'Atelier des
+        <span class="souligne">champions
+          <svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 14 C60 3 120 17 180 8 S268 12 296 5"/></svg>
+        </span>
+      </h1>
+      <ul class="hero__infos">
+        <li><svg aria-hidden="true"><use href="#i-calendrier"/></svg> Samedi 30 janvier 2027</li>
+        <li><svg aria-hidden="true"><use href="#i-lieu"/></svg> JackyskiShop, Avoriaz</li>
+      </ul>
+      <div class="hero__cta">
+        <a class="btn" id="cta-hero" href="#inscription">Je m'inscris à l'événement <svg aria-hidden="true"><use href="#i-fleche"/></svg></a>
+      </div>
+    </div>
+
+    <a class="fleche-bas" href="#evenement" aria-label="Découvrir l'événement"><svg aria-hidden="true"><use href="#i-chevron"/></svg></a>
+
+    <svg class="hero__neige" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 80 V42 C180 8 360 70 560 44 C760 18 960 72 1180 38 C1300 20 1380 34 1440 46 V80Z" fill="#f8f7f4"/>
+    </svg>
   </header>
 
   <main>
-    <section>
-      <h2>Vos skis méritent un vrai diagnostic</h2>
-      <p>
-        Les techniciens de l'atelier de JackyskiShop et les fondateurs, anciens champions olympiques,
-        regardent votre matériel avec vous. Pas de jargon : on vous dit ce qui va bien, ce qui
-        s'use, et ce qu'il faut faire avant la prochaine sortie.
-      </p>
-      <div class="grille">
-        <div class="carte">
-          <h3>Un diagnostic gratuit</h3>
-          <p>Fartage, état des carres, réglage DIN de vos fixations : on contrôle l'essentiel.</p>
-        </div>
-        <div class="carte">
-          <h3>Des essais</h3>
-          <p>Venez tester du matériel avec les conseils de l'équipe.</p>
-        </div>
-        <div class="carte">
-          <h3>Une offre pour les inscrits</h3>
-          <p>Un fartage offert pour tout achat de 100 € ou plus en boutique, du 30 janvier au 13 février 2027, sur présentation de votre bon.</p>
-        </div>
-      </div>
-    </section>
-
-    <section>
-      <h2>Infos pratiques</h2>
-      <ul class="infos">
-        <li><strong>Quand :</strong> samedi 30 janvier 2027. Horaires à préciser.</li>
-        <li><strong>Où :</strong> boutique JackyskiShop, Avoriaz. Adresse à préciser.</li>
-        <li><strong>Combien :</strong> diagnostic gratuit, sur inscription.</li>
-        <li><strong>À apporter :</strong> vos skis et vos fixations, si possible.</li>
+    <section class="points" aria-label="L'essentiel de l'événement">
+      <ul>
+        <li class="reveal"><svg aria-hidden="true"><use href="#i-diagnostic"/></svg>Diagnostic gratuit<small>Fartage, carres, fixations</small></li>
+        <li class="reveal" data-delai="1"><svg aria-hidden="true"><use href="#i-skis"/></svg>Conseils d'experts<small>Techniciens et fondateurs</small></li>
+        <li class="reveal" data-delai="2"><svg aria-hidden="true"><use href="#i-montagne"/></svg>Essais de matériel<small>Avec l'équipe de l'atelier</small></li>
+        <li class="reveal" data-delai="2"><svg aria-hidden="true"><use href="#i-etiquette"/></svg>Un fartage offert<small>Pour tout achat de 100 €</small></li>
       </ul>
     </section>
 
-    <section id="inscription" aria-labelledby="titre-inscription">
-      <h2 id="titre-inscription">Je m'inscris</h2>
-      <p>Renseignez votre adresse email pour recevoir l'invitation et le rappel de l'événement.</p>
-      <div id="cadre-formulaire">
-        <div class="attente" id="attente-formulaire">
-          Le formulaire d'inscription sera affiché ici dès qu'il sera créé dans Brevo.
+    <section class="evenement" id="evenement">
+      <div class="evenement__grille">
+        <figure class="photo reveal" style="margin:0">
+          <!-- Illustration provisoire : à remplacer par une photo libre de droits de l'intérieur de la boutique -->
+          <img src="assets/interieur-placeholder.svg" width="800" height="600" loading="lazy" alt="Intérieur chaleureux d'un magasin de ski en bois (illustration provisoire)">
+        </figure>
+        <div class="reveal" data-delai="1">
+          <p class="kicker">L'événement</p>
+          <h2>Vos skis passent à l'atelier</h2>
+          <p>
+            Les techniciens de l'atelier de JackyskiShop et les fondateurs, anciens champions olympiques,
+            regardent votre matériel avec vous. Pas de jargon : on vous dit ce qui va bien, ce qui s'use,
+            et ce qu'il faut faire avant la prochaine sortie.
+          </p>
+          <p>Fartage, état des carres, réglage DIN de vos fixations : on contrôle l'essentiel, gratuitement.</p>
+          <div class="bon">
+            <strong>Votre bon pour les inscrits</strong>
+            Un fartage offert pour tout achat de 100 € ou plus en boutique, du 30 janvier au 13 février 2027.
+          </div>
         </div>
       </div>
-      <p class="mention">
-        En vous inscrivant, vous acceptez de recevoir des emails de JackyskiShop au sujet de cet événement.
-        Vous pouvez vous désinscrire à tout moment grâce au lien présent dans chaque email.
-        Vos données sont traitées conformément à notre
-        <a href="confidentialite.html">politique de confidentialité</a>.
-      </p>
+    </section>
+
+    <section class="infos" id="infos" aria-labelledby="titre-infos">
+      <div class="infos__corps reveal">
+        <h2 id="titre-infos">Infos pratiques</h2>
+        <dl>
+          <div><dt>Quand</dt><dd>Samedi 30 janvier 2027</dd></div>
+          <div><dt>Où</dt><dd>Boutique JackyskiShop, Avoriaz</dd></div>
+          <div><dt>Combien</dt><dd>Diagnostic gratuit, sur inscription</dd></div>
+          <div><dt>À apporter</dt><dd>Vos skis et vos fixations, si possible</dd></div>
+        </dl>
+        <p class="note">Les horaires et l'adresse précise seront communiqués dans l'email de rappel.</p>
+      </div>
+    </section>
+
+    <section class="inscription" id="inscription" aria-labelledby="titre-inscription">
+      <svg class="inscription__montagne" viewBox="0 0 1440 320" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <polygon points="0,320 0,210 150,120 250,190 420,70 560,200 700,130 860,230 1020,100 1180,210 1320,150 1440,200 1440,320" fill="#dfe6ec"/>
+        <polygon points="420,70 470,130 440,140 400,100" fill="#f8f7f4"/>
+        <polygon points="1020,100 1066,156 1036,166 1000,128" fill="#f8f7f4"/>
+        <polygon points="150,120 190,170 164,178 134,142" fill="#f8f7f4"/>
+        <polygon points="0,320 0,260 220,200 400,262 640,220 880,280 1100,232 1300,276 1440,244 1440,320" fill="#f8f7f4"/>
+      </svg>
+      <div class="inscription__corps">
+        <div class="reveal">
+          <p class="kicker">Places limitées</p>
+          <h2 id="titre-inscription">Inscrivez-vous dès maintenant</h2>
+          <p class="accroche">
+            <svg class="etincelles" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l4 2M12 3v5M20 8l-4 2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+            Renseignez votre email pour recevoir l'invitation et le rappel.
+          </p>
+        </div>
+        <div class="cadre-formulaire reveal" id="cadre-formulaire" data-etat="attente" data-delai="1">
+          <div class="attente" id="attente-formulaire">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-calendrier"/></svg>
+            <strong>Le formulaire d'inscription arrive</strong>
+            <span>Il sera affiché ici dès qu'il sera créé dans Brevo. <span id="canal-detecte"></span></span>
+          </div>
+          <noscript><p style="padding:1.5rem">Le formulaire d'inscription nécessite JavaScript. Activez-le pour vous inscrire.</p></noscript>
+        </div>
+        <p class="mention">
+          En vous inscrivant, vous acceptez de recevoir des emails de JackyskiShop au sujet de cet événement.
+          Vous pouvez vous désinscrire à tout moment grâce au lien présent dans chaque email.
+          Vos données sont traitées conformément à notre
+          <a href="confidentialite.html">politique de confidentialité</a>.
+        </p>
+      </div>
     </section>
   </main>
 
-  <footer>
-    <p>JackyskiShop · Avoriaz · Exercice pédagogique</p>
-    <p>
-      <a href="mentions-legales.html">Mentions légales</a> ·
+  <footer class="pied">
+    <svg class="pied__montagne" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true">
+      <path fill="#0a1a2c" d="M0 100V70L120 40L200 62L330 20L450 66L560 36L700 70L820 28L960 72L1080 44L1200 68L1320 34L1440 60V100Z"/>
+      <g fill="#0a1a2c">
+        <polygon points="40,30 52,58 46,58 56,80 24,80 34,58 28,58"/>
+        <polygon points="96,40 106,64 101,64 110,82 82,82 91,64 86,64"/>
+        <polygon points="238,36 250,62 244,62 254,84 222,84 232,62 226,62"/>
+        <polygon points="1170,34 1182,60 1176,60 1186,82 1154,82 1164,60 1158,60"/>
+        <polygon points="1262,26 1274,54 1268,54 1278,80 1246,80 1256,54 1250,54"/>
+        <polygon points="1388,32 1400,58 1394,58 1404,82 1372,82 1382,58 1376,58"/>
+      </g>
+    </svg>
+    <a class="logo" href="#haut" aria-label="JackyskiShop, retour en haut de la page"><svg viewBox="0 0 230 96" aria-hidden="true"><use href="#logo"/></svg></a>
+    <p>JackyskiShop · Avoriaz</p>
+    <p>Exercice pédagogique (Sorbonne, M2 Marketing digital).</p>
+    <nav aria-label="Informations légales">
+      <a href="mentions-legales.html">Mentions légales</a>
       <a href="confidentialite.html">Confidentialité</a>
-    </p>
+    </nav>
   </footer>
+
+  <div class="cta-collant" id="cta-collant">
+    <a class="btn" href="#inscription">Je m'inscris <svg aria-hidden="true"><use href="#i-fleche"/></svg></a>
+  </div>
 
   <!--
     COMPTEUR DE VISITES SANS COOKIE (à activer une fois le compte créé) :
     <script data-goatcounter="https://VOTRE-CODE.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   -->
-
-  <script>
-    // Un formulaire Brevo par canal : chacun alimente sa propre liste.
-    // Renseigner chaque URL (formulaire Brevo, "Partager" > lien du formulaire) quand elle existe.
-    var FORMULAIRES = {
-      email:      "",  // base emailing existante
-      seo:        "",  // SEO et fiche Google locale
-      influence:  "",  // Earned : influence et vidéos
-      social:     "",  // Social Ads géociblées
-      qr:         "",  // QR code en boutique
-      direct:     ""   // sans paramètre, ou autre
-    };
-
-    (function () {
-      var params = new URLSearchParams(window.location.search);
-      var canal = (params.get("utm_source") || "direct").toLowerCase();
-      if (!Object.prototype.hasOwnProperty.call(FORMULAIRES, canal)) { canal = "direct"; }
-
-      var url = FORMULAIRES[canal] || FORMULAIRES.direct;
-      var cadre = document.getElementById("cadre-formulaire");
-      var attente = document.getElementById("attente-formulaire");
-
-      if (url) {
-        var iframe = document.createElement("iframe");
-        iframe.src = url;
-        iframe.title = "Formulaire d'inscription à l'Atelier des champions";
-        iframe.loading = "lazy";
-        cadre.replaceChild(iframe, attente);
-      } else {
-        attente.textContent += " (canal détecté : " + canal + ")";
-      }
-    })();
-  </script>
+  <script src="js/main.js"></script>
 </body>
 </html>
