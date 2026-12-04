@@ -61,7 +61,9 @@ Repères nationaux : 56,1 millions de journées-skieurs pour l'hiver 2025/26 sel
 
 ## 6. Notre événement : « Atelier des champions »
 
-Samedi **30 janvier 2027**, en boutique. Les techniciens de l'atelier et les fondateurs font un diagnostic gratuit du matériel (fartage, carres, réglage DIN) et proposent des essais. Après le diagnostic, une offre permet de vendre : forfait entretien, pack saison, textile. **[À COMPLÉTER : contenu exact de l'offre et du bon]** La présence des fondateurs est une hypothèse de travail.
+Samedi **30 janvier 2027**, en boutique. Les techniciens de l'atelier et les fondateurs font un diagnostic gratuit du matériel (fartage, carres, réglage DIN) et proposent des essais. Après le diagnostic, une offre permet de vendre : **un fartage offert pour tout achat de 100 € ou plus** en boutique, sur présentation du bon d'inscription, du 30 janvier au 13 février 2027. La présence des fondateurs est une hypothèse de travail.
+
+Pourquoi cette offre et pas une remise ? Une remise de 10 % ferait passer la marge de 60 € à 45 € par panier, donc le seuil à 134 ventes. Un fartage offert ne touche pas au prix : il coûte du temps et de la cire, que nous comptons dans les 6 000 €. Le seuil de 100 € est sous le panier moyen de 150 €, donc réaliste. **[À VÉRIFIER : coût réel d'un fartage pour la boutique ; le panier de 150 € vient du site, pas de la boutique]**
 
 Pourquoi cette date ? Elle tombe après le pic de Noël, en pleine période d'entretien (novembre à mars), et deux semaines avant le début des vacances de février de la zone A (13 février 2027). Calendrier scolaire d'après l'arrêté du 22 octobre 2025, relayé par l'Onisep : **[À VÉRIFIER sur education.gouv.fr]**.
 
