@@ -42,6 +42,27 @@
      ------------------------------------------------------------------ */
   var reduit = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  /* Titre découpé en mots, pour une entrée mot par mot */
+  var titre = document.querySelector(".hero h1");
+  if (titre && !reduit) {
+    var texte = titre.textContent.trim();
+    titre.setAttribute("aria-label", texte);
+    titre.textContent = "";
+    texte.split(/\s+/).forEach(function (mot, i, tous) {
+      var m = document.createElement("span");
+      m.className = "mot"; m.setAttribute("aria-hidden", "true");
+      var s = document.createElement("span"); s.textContent = mot; s.style.setProperty("--i", i);
+      m.appendChild(s); titre.appendChild(m);
+      if (i < tous.length - 1) { titre.appendChild(document.createTextNode(" ")); }
+    });
+    window.requestAnimationFrame(function () { window.requestAnimationFrame(function () { document.documentElement.classList.add("pret"); }); });
+  }
+
+  /* Apparition échelonnée des lignes d'infos et du programme */
+  document.querySelectorAll(".infos dl > div, .inscription .accroche").forEach(function (el, i) {
+    el.classList.add("reveal"); el.style.setProperty("--d", String(i % 4));
+  });
+
   /* Révélation au scroll */
   var revelables = document.querySelectorAll(".reveal");
   if (reduit || !("IntersectionObserver" in window)) {
@@ -65,6 +86,12 @@
       window.requestAnimationFrame(function () {
         var y = Math.min(window.scrollY, 900);
         art.style.transform = "translate3d(0," + (y * 0.14).toFixed(1) + "px,0)";
+        var contenu = document.querySelector(".hero__contenu");
+        if (contenu) {
+          var k = Math.min(y / 520, 1);
+          contenu.style.opacity = (1 - k * 0.9).toFixed(2);
+          contenu.style.transform = "translate3d(0," + (y * 0.06).toFixed(1) + "px,0)";
+        }
         attenteImage = false;
       });
     }, { passive: true });

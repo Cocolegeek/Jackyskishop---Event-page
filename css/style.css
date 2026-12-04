@@ -121,18 +121,39 @@ p { margin: 0 0 1em; }
 .cta-collant.visible { transform: translateY(0); visibility: visible; pointer-events: auto; transition-delay: 0s; }
 
 /* Mouvement */
-.js .reveal { opacity: 0; transform: translateY(22px); transition: opacity 700ms var(--courbe), transform 700ms var(--courbe); }
+.js .reveal { opacity: 0; transform: translateY(28px); transition: opacity 900ms var(--courbe), transform 900ms var(--courbe); }
 .js .reveal.vu { opacity: 1; transform: none; }
-.js .reveal[data-delai="1"] { transition-delay: 120ms; }
+.js .reveal { transition-delay: calc(var(--d, 0) * 110ms); }
+.js .reveal[data-delai="1"] { --d: 1; }
+.js .reveal[data-delai="2"] { --d: 2; }
+
+/* Titre : mots qui montent un par un */
+.js .hero h1 .mot { display: inline-block; overflow: hidden; vertical-align: top; padding: .08em .02em .14em; margin: -.08em -.02em -.14em; }
+.js .hero h1 .mot > span { display: inline-block; transform: translateY(115%); transition: transform 1100ms var(--courbe); transition-delay: calc(250ms + var(--i) * 90ms); }
+.js.pret .hero h1 .mot > span { transform: none; }
+
+/* Photo de l'atelier : révélation par le bas, léger dézoom */
+.js .photo { clip-path: inset(14% 6% 0 6% round var(--rayon)); transition: clip-path 1200ms var(--courbe); }
+.js .photo img { transform: scale(1.18); transition: transform 1600ms var(--courbe); }
+.js .photo.vu { clip-path: inset(0 0 0 0 round var(--rayon)); }
+.js .photo.vu img { transform: none; }
+.js .photo.reveal { opacity: 1; transform: none; }
 @keyframes apparition { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 @keyframes eclat { to { background-position: 200% 0, 0 0; } }
+@keyframes dezoom { from { transform: scale(1.14); } to { transform: scale(1); } }
+@keyframes entree { from { opacity: 0; } to { opacity: 1; } }
 @media (prefers-reduced-motion: no-preference) {
-  .hero__contenu > *, .hero__bas { animation: apparition 900ms var(--courbe) both; }
-  .hero h1 { animation-delay: 120ms; } .hero__texte { animation-delay: 240ms; } .hero__cta { animation-delay: 360ms; } .hero__bas { animation-delay: 500ms; }
+  .hero__art img { animation: dezoom 2.8s var(--courbe) both; }
+  .entete { animation: entree 1200ms ease 200ms both; }
+  .hero__contenu > .badge, .hero__texte, .hero__cta, .hero__bas { animation: apparition 1000ms var(--courbe) both; }
+  .hero__contenu > .badge { animation-delay: 150ms; } .hero__texte { animation-delay: 700ms; } .hero__cta { animation-delay: 850ms; } .hero__bas { animation-delay: 1100ms; }
+  .btn svg { transition: transform 300ms var(--courbe); }
+  .btn:hover svg { transform: translate(3px, -3px); }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .js .reveal { opacity: 1; transform: none; transition: none; }
+  .js .hero h1 .mot > span, .js .photo, .js .photo img { transform: none; clip-path: none; transition: none; }
   .btn, .cta-collant { transition: none; }
 }
 
