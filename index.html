@@ -5,87 +5,59 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>L'Atelier des champions · JackyskiShop · 30 janvier 2027</title>
   <meta name="description" content="Samedi 30 janvier 2027 : diagnostic gratuit de votre matériel de ski par l'atelier JackyskiShop, à Avoriaz. Inscrivez-vous.">
-  <meta name="theme-color" content="#10263e">
+  <meta name="theme-color" content="#0b1520">
   <link rel="stylesheet" href="css/style.css">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
   <a class="skip-link" href="#inscription">Aller à l'inscription</a>
 
-  <!-- Symboles réutilisables -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-    <defs>
-      <symbol id="logo" viewBox="0 0 230 96">
-        <path d="M70 30 L96 8 L108 20 L122 4 L150 30" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-        <text x="8" y="58" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="700" font-size="44" fill="currentColor">Jackyski</text>
-        <text x="138" y="90" font-family="Manrope, 'Segoe UI', system-ui, sans-serif" font-weight="800" font-size="26" fill="currentColor">Shop</text>
-      </symbol>
-      <symbol id="i-fleche" viewBox="0 0 24 24"><path d="M4 12h15M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-      <symbol id="i-calendrier" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 10h17M8 3v4M16 3v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
-      <symbol id="i-lieu" viewBox="0 0 24 24"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.4" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
-      <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-      <symbol id="i-diagnostic" viewBox="0 0 48 48"><circle cx="21" cy="21" r="12" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M30 30l11 11M16 21l4 4 7-8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-      <symbol id="i-skis" viewBox="0 0 48 48"><path d="M10 6l28 36M38 6L10 42" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M8 9l3-3M40 9l-3-3" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
-      <symbol id="i-montagne" viewBox="0 0 48 48"><path d="M4 38l13-21 7 11 6-8 14 18z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></symbol>
-      <symbol id="i-etiquette" viewBox="0 0 48 48"><path d="M24 6h16a2 2 0 0 1 2 2v16L26 40a3 3 0 0 1-4 0L8 26a3 3 0 0 1 0-4z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><circle cx="34" cy="14" r="2.6" fill="currentColor"/></symbol>
-    </defs>
-  </svg>
-
-
   <header class="hero" id="haut">
     <div class="hero__art" id="hero-art"><img src="assets/photos/facade.jpg" width="1278" height="1280" fetchpriority="high" alt="Façade de la boutique Jacky Ski Shop à Avoriaz, fenêtre éclairée, skis alignés devant l'entrée"></div>
 
     <div class="entete">
-      <a class="logo" href="#haut" aria-label="JackyskiShop, retour en haut de la page">
-        <img src="assets/logo-blanc.png" width="457" height="328" alt="" aria-hidden="true">
-      </a>
+      <a class="logo" href="#haut" aria-label="JackyskiShop, retour en haut de la page"><img src="assets/logo-blanc.png" width="457" height="328" alt=""></a>
       <nav class="nav" aria-label="Navigation de la page">
-        <a href="#evenement">L'événement</a>
-        <a href="#infos">Infos pratiques</a>
+        <a class="nav__lien" href="#evenement">L'événement</a>
+        <a class="nav__lien" href="#infos">Infos pratiques</a>
+        <a class="nav__cta" href="#inscription">S'inscrire</a>
       </nav>
     </div>
 
     <div class="hero__contenu">
-      <p class="surtitre">Événement en boutique, Avoriaz</p>
-      <h1>
-        L'Atelier des
-        champions
-      </h1>
-      <ul class="hero__infos">
-        <li><svg aria-hidden="true"><use href="#i-calendrier"/></svg> Samedi 30 janvier 2027</li>
-        <li><svg aria-hidden="true"><use href="#i-lieu"/></svg> JackyskiShop, Avoriaz</li>
-      </ul>
+      <p class="badge">Samedi 30 janvier 2027 <span aria-hidden="true">·</span> Avoriaz</p>
+      <h1>L'Atelier des champions</h1>
+      <p class="hero__texte">Faites contrôler vos skis gratuitement par les techniciens de JackyskiShop.</p>
       <div class="hero__cta">
-        <a class="btn" id="cta-hero" href="#inscription">Je m'inscris à l'événement <svg aria-hidden="true"><use href="#i-fleche"/></svg></a>
+        <a class="btn" id="cta-hero" href="#inscription">Je m'inscris <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="btn btn--ghost" href="#evenement">Découvrir</a>
       </div>
+    </div>
+
+    <div class="hero__bas">
+      <p class="badge badge--discret">Au programme</p>
+      <ul class="programme">
+        <li>Diagnostic gratuit</li>
+        <li>Conseils d'experts</li>
+        <li>Essais de matériel</li>
+        <li>Fartage offert</li>
+      </ul>
     </div>
   </header>
 
   <main>
-    <section class="points" aria-label="L'essentiel de l'événement">
-      <ul>
-        <li class="reveal"><svg aria-hidden="true"><use href="#i-diagnostic"/></svg>Diagnostic gratuit<small>Fartage, carres, fixations</small></li>
-        <li class="reveal" data-delai="1"><svg aria-hidden="true"><use href="#i-skis"/></svg>Conseils d'experts<small>Techniciens et fondateurs</small></li>
-        <li class="reveal" data-delai="2"><svg aria-hidden="true"><use href="#i-montagne"/></svg>Essais de matériel<small>Avec l'équipe de l'atelier</small></li>
-        <li class="reveal" data-delai="2"><svg aria-hidden="true"><use href="#i-etiquette"/></svg>Un fartage offert<small>Pour tout achat de 100 €</small></li>
-      </ul>
-    </section>
-
     <section class="evenement" id="evenement">
       <div class="evenement__grille">
-        <figure class="photo reveal" style="margin:0">
+        <figure class="photo reveal">
           <img src="assets/photos/atelier.jpg" width="1280" height="774" loading="lazy" alt="Intérieur de la boutique : casques et vestes de ski orange sur les présentoirs">
         </figure>
         <div class="reveal" data-delai="1">
           <h2>Vos skis passent à l'atelier</h2>
-          <p>
-            Les techniciens de l'atelier de JackyskiShop et les fondateurs, anciens champions olympiques,
-            regardent votre matériel avec vous. On vous dit ce qui va bien, ce qui s'use et ce qu'il faut faire avant la prochaine sortie.
-          </p>
+          <p>Les techniciens de l'atelier et les fondateurs, anciens champions olympiques, regardent votre matériel avec vous. On vous dit ce qui va bien, ce qui s'use et ce qu'il faut faire avant la prochaine sortie.</p>
           <p>Fartage, carres, réglage DIN : le diagnostic est gratuit.</p>
           <div class="bon">
-            <strong>Votre bon pour les inscrits</strong>
-            Un fartage offert pour tout achat de 100 € ou plus en boutique, du 30 janvier au 13 février 2027.
+            <strong>Offre pour les inscrits</strong>
+            Un fartage offert pour tout achat de 100&nbsp;€ ou plus en boutique, du 30 janvier au 13 février 2027.
           </div>
         </div>
       </div>
@@ -97,8 +69,8 @@
         <dl>
           <div><dt>Quand</dt><dd>Samedi 30 janvier 2027</dd></div>
           <div><dt>Où</dt><dd>Boutique JackyskiShop, Avoriaz</dd></div>
-          <div><dt>Combien</dt><dd>Diagnostic gratuit, sur inscription</dd></div>
-          <div><dt>À apporter</dt><dd>Vos skis et vos fixations, si possible</dd></div>
+          <div><dt>Combien</dt><dd>Gratuit, sur inscription</dd></div>
+          <div><dt>À apporter</dt><dd>Vos skis et vos fixations</dd></div>
         </dl>
       </div>
     </section>
@@ -106,14 +78,11 @@
     <section class="inscription" id="inscription" aria-labelledby="titre-inscription">
       <div class="inscription__corps">
         <div class="reveal">
-          <h2 id="titre-inscription">Inscrivez-vous dès maintenant</h2>
-          <p class="accroche">
-            Recevez l'invitation et le rappel par email.
-          </p>
+          <h2 id="titre-inscription">Inscrivez-vous</h2>
+          <p class="accroche">Recevez l'invitation et le rappel par email.</p>
         </div>
         <div class="cadre-formulaire reveal" id="cadre-formulaire" data-etat="attente" data-delai="1">
           <div class="attente" id="attente-formulaire">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-calendrier"/></svg>
             <strong>Formulaire bientôt disponible</strong>
             <span id="canal-detecte" hidden></span>
           </div>
@@ -130,7 +99,7 @@
   </main>
 
   <footer class="pied">
-    <a class="logo" href="#haut" aria-label="JackyskiShop, retour en haut de la page"><img src="assets/logo-blanc.png" width="457" height="328" alt="" aria-hidden="true"></a>
+    <a class="logo" href="#haut" aria-label="JackyskiShop, retour en haut de la page"><img src="assets/logo-blanc.png" width="457" height="328" alt=""></a>
     <p>Exercice pédagogique (Sorbonne, M2 Marketing digital).</p>
     <nav aria-label="Informations légales">
       <a href="mentions-legales.html">Mentions légales</a>
@@ -139,7 +108,7 @@
   </footer>
 
   <div class="cta-collant" id="cta-collant">
-    <a class="btn" href="#inscription">Je m'inscris <svg aria-hidden="true"><use href="#i-fleche"/></svg></a>
+    <a class="btn" href="#inscription">Je m'inscris</a>
   </div>
 
   <!--
