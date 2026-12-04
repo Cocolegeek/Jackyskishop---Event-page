@@ -73,16 +73,6 @@ p { margin: 0 0 1em; }
 }
 .skip-link:focus { top: 1rem; }
 
-/* ---------- Bandeau exercice ---------- */
-.bandeau-exercice {
-  background: var(--nuit-profond);
-  color: #d9e2ec;
-  font-size: .8rem;
-  text-align: center;
-  padding: .45rem 1rem;
-  letter-spacing: .01em;
-}
-
 /* ---------- Boutons ---------- */
 .btn {
   display: inline-flex; align-items: center; gap: .7rem;
