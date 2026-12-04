@@ -9,11 +9,11 @@
      ------------------------------------------------------------------ */
   var FORMULAIRES = {
     email:     "https://d653e196.sibforms.com/serve/MUIFAMZ6ElTGglAbwu25yH72DxWFEiofOr9496aQBXFJeamw0FkpjLSpYPp4mRtVbm7spTOhGgvDKVCRLfZburCRS5hQ0ukXhB6zuQPclFEQ9mUGo8XjbRQcLpdTz30XHfiK_4wmUWFBSAuJF9rDu-JgOScpbybEn43I1bMW2sYThWLnjyN37DH2YegcCkxdpp6U1pXGsKkZjmTgGw==",  // base emailing existante
-    seo:       "",  // SEO et fiche Google locale
-    influence: "",  // Earned : influence et vidéos
-    social:    "",  // Social Ads géociblées
-    qr:        "",  // QR code en boutique
-    direct:    "https://d653e196.sibforms.com/serve/MUIFAMZ6ElTGglAbwu25yH72DxWFEiofOr9496aQBXFJeamw0FkpjLSpYPp4mRtVbm7spTOhGgvDKVCRLfZburCRS5hQ0ukXhB6zuQPclFEQ9mUGo8XjbRQcLpdTz30XHfiK_4wmUWFBSAuJF9rDu-JgOScpbybEn43I1bMW2sYThWLnjyN37DH2YegcCkxdpp6U1pXGsKkZjmTgGw=="   // sans paramètre, ou autre
+    seo:       "https://d653e196.sibforms.com/serve/MUIFAB8nADhNafdEpHtj06tHwl0aG1v4OMKmsMJxYZtp1V6eSdvWDucn57AH730n8HqhTJvceG46WN89dWupmTUPWME32H9rnRCQMBhPL2Pt3pX0TCDO05dcvOXIbjHbeLAHIl-O05x1-_kSvaVOTj2ANdNRbToXGHcWNmoK5uR7OSJICczQdL-hATwacgqtZM3_QvMsh7GJJ6rIWA==",  // SEO et fiche Google locale
+    influence: "https://d653e196.sibforms.com/serve/MUIFAFSKRUNRRDjLBFZU8yH_43EDXQqK0omFLq7LsDEIS8AKHNTEot6nCbQpQQArP6kBIE6rDxkzuKZpohvj0abP5RHLguHG6Y5RHC80_gnLkIO5P0mXwQaYbHqyszVSdKJuGpqSCoL10x86dlfSCzXHvlpbDeatWJIp-I9ZfZ0zCe2ieqFxS_ew5vNWAX9u0PfYctismGvDg9UxGg==",  // Earned : influence et vidéos
+    social:    "https://d653e196.sibforms.com/serve/MUIFAAQCEglO6h3aNJq4afVB01-6negceSj0aJ4p6fkPgRUlTOGz2MckUBRFE6jbYQ39AUSKxhXVbtBVcWuejMMWsy-QbHNdZeb7XQmQTNxrPpVJSy0Kk13HpB0u0J8JF31LDwouJ6_PmmoBhwoFpj-YBvsqBMpFqgGbwIH__o502GaL9LjijLeHq3IrwJfSCpr-IvqTlOK7gzo-Aw==",  // Social Ads géociblées
+    qr:        "https://d653e196.sibforms.com/serve/MUIFAA2dYsiqAKmjlNQNWL_vcUvGhCSZhrG_NQ-dxvt_r2cKX4wYvxhfM1ZEIQFYWignad7Du5P2LbEFYD01pXpJmZxjQaIsgU0jePPC793DADdjeUlEA6RsDFBvboXDvGm_q1UR4CM3fB4aCL1uQqEv-jxswUDwEFtZYce_YEdBGIDJH-f7A0pvoJ0CNLDAfqiBMjhMqdTEe7agMQ==",  // QR code en boutique
+    direct:    "https://d653e196.sibforms.com/serve/MUIFAHa_5RoKTr3RXPH9k6vyIyzjUfc4NO1tuSFUvLUZEmTYc-iWqIbK-naWOMeAvDCqW2PIdEe3wbTAb9ZIYh6h4hs4Yq4H_TG0ClVwMJxO24d2oB4DmgJpVOGjEaSeMSJtC8FlIq9iRYqMekpOXjaxkzZmH5Tb-ZVBlFgf4vg82rRpnZXJfGGwtzrkljI6jDgsbxKcA7q6IkhEIg=="   // sans paramètre, ou autre
   };
 
   var params = new URLSearchParams(window.location.search);
