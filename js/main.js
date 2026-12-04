@@ -59,7 +59,7 @@
   }
 
   /* Apparition échelonnée des lignes d'infos et du programme */
-  document.querySelectorAll(".infos dl > div, .inscription .accroche").forEach(function (el, i) {
+  document.querySelectorAll(".carte dl > div").forEach(function (el, i) {
     el.classList.add("reveal"); el.style.setProperty("--d", String(i % 4));
   });
 
@@ -74,27 +74,6 @@
       });
     }, { threshold: 0.15, rootMargin: "0px 0px -6% 0px" });
     revelables.forEach(function (el) { obsReveal.observe(el); });
-  }
-
-  /* Légère parallaxe du visuel principal */
-  var art = document.getElementById("hero-art");
-  if (art && !reduit) {
-    var attenteImage = false;
-    window.addEventListener("scroll", function () {
-      if (attenteImage) { return; }
-      attenteImage = true;
-      window.requestAnimationFrame(function () {
-        var y = Math.min(window.scrollY, 900);
-        art.style.transform = "translate3d(0," + (y * 0.14).toFixed(1) + "px,0)";
-        var contenu = document.querySelector(".hero__contenu");
-        if (contenu) {
-          var k = Math.min(y / 520, 1);
-          contenu.style.opacity = (1 - k * 0.9).toFixed(2);
-          contenu.style.transform = "translate3d(0," + (y * 0.06).toFixed(1) + "px,0)";
-        }
-        attenteImage = false;
-      });
-    }, { passive: true });
   }
 
   /* ------------------------------------------------------------------
