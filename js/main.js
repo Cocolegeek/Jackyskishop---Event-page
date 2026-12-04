@@ -18,6 +18,8 @@
 
   var params = new URLSearchParams(window.location.search);
   var canal = (params.get("utm_source") || "direct").toLowerCase();
+  var ALIAS = { "seo-google": "seo", google: "seo", "google-local": "seo", influenceurs: "influence", "social-ads": "social", socialads: "social", "qr-boutique": "qr", newsletter: "email", mail: "email" };
+  if (ALIAS[canal]) { canal = ALIAS[canal]; }
   if (!Object.prototype.hasOwnProperty.call(FORMULAIRES, canal)) { canal = "direct"; }
 
   var cadre = document.getElementById("cadre-formulaire");
