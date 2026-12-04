@@ -2,6 +2,13 @@
    JackyskiShop · Atelier des champions
    Photos : assets/photos (façade : hero, atelier : section événement).
    ========================================================================== */
+@font-face {
+  font-family: "Fraunces";
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../assets/fonts/fraunces-latin-opsz-italic.woff2") format("woff2");
+}
 :root {
   --fond: #0b1520;
   --fond-2: #101d2b;
@@ -10,7 +17,7 @@
   --ligne: rgba(255, 255, 255, .14);
   --verre: rgba(255, 255, 255, .10);
   --orange-cta: #c74f14;
-  --font-titre: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --font-titre: "Fraunces", "Iowan Old Style", Georgia, serif;
   --font-texte: Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
   --largeur: 1120px;
   --rayon: 24px;
@@ -21,7 +28,7 @@ html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; background: var(
 body { margin: 0; font-family: var(--font-texte); color: var(--texte); background: var(--fond); line-height: 1.65; font-size: 1.05rem; overflow-x: hidden; }
 img, svg { max-width: 100%; display: block; }
 a { color: inherit; }
-h1, h2 { font-family: var(--font-titre); font-weight: 400; font-style: italic; line-height: 1.02; letter-spacing: -.02em; margin: 0; }
+h1, h2 { font-family: var(--font-titre); font-weight: 350; font-style: italic; font-variation-settings: "opsz" 144; line-height: 1.02; letter-spacing: -.02em; margin: 0; }
 p { margin: 0 0 1em; }
 :focus-visible { outline: 3px solid #fff; outline-offset: 3px; border-radius: 6px; }
 .skip-link { position: absolute; left: 1rem; top: -4rem; z-index: 100; background: #fff; color: #000; padding: .6rem 1rem; border-radius: 999px; font-weight: 600; }
@@ -58,7 +65,7 @@ p { margin: 0 0 1em; }
 .hero__contenu { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 2rem 1.5rem; max-width: 960px; margin: 0 auto; width: 100%; }
 .badge { display: inline-flex; gap: .6rem; align-items: center; font-size: .85rem; padding: .45rem 1rem; border: 1px solid var(--ligne); border-radius: 999px; background: var(--verre); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); margin: 0 0 1.6rem; }
 .badge--discret { color: var(--doux); font-size: .78rem; background: rgba(11, 21, 32, .35); }
-.hero h1 { font-size: clamp(3rem, 9vw, 6.4rem); text-wrap: balance; text-shadow: 0 2px 30px rgba(0, 0, 0, .35); }
+.hero h1 { letter-spacing: -.012em; font-size: clamp(3rem, 9vw, 6.4rem); text-wrap: balance; text-shadow: 0 2px 30px rgba(0, 0, 0, .35); }
 .hero__texte { max-width: 34rem; color: rgba(255, 255, 255, .85); margin: 1.5rem 0 2rem; font-size: 1.1rem; }
 .hero__cta { display: flex; gap: .8rem; flex-wrap: wrap; justify-content: center; }
 .hero__bas { padding: 0 1.5rem 2.2rem; display: flex; flex-direction: column; align-items: center; }
