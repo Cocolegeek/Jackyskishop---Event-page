@@ -8,12 +8,12 @@
         Renseigner chaque URL (Brevo > Formulaires > lien de partage).
      ------------------------------------------------------------------ */
   var FORMULAIRES = {
-    email:     "",  // base emailing existante
+    email:     "https://d653e196.sibforms.com/serve/MUIFAMZ6ElTGglAbwu25yH72DxWFEiofOr9496aQBXFJeamw0FkpjLSpYPp4mRtVbm7spTOhGgvDKVCRLfZburCRS5hQ0ukXhB6zuQPclFEQ9mUGo8XjbRQcLpdTz30XHfiK_4wmUWFBSAuJF9rDu-JgOScpbybEn43I1bMW2sYThWLnjyN37DH2YegcCkxdpp6U1pXGsKkZjmTgGw==",  // base emailing existante
     seo:       "",  // SEO et fiche Google locale
     influence: "",  // Earned : influence et vidéos
     social:    "",  // Social Ads géociblées
     qr:        "",  // QR code en boutique
-    direct:    ""   // sans paramètre, ou autre
+    direct:    "https://d653e196.sibforms.com/serve/MUIFAMZ6ElTGglAbwu25yH72DxWFEiofOr9496aQBXFJeamw0FkpjLSpYPp4mRtVbm7spTOhGgvDKVCRLfZburCRS5hQ0ukXhB6zuQPclFEQ9mUGo8XjbRQcLpdTz30XHfiK_4wmUWFBSAuJF9rDu-JgOScpbybEn43I1bMW2sYThWLnjyN37DH2YegcCkxdpp6U1pXGsKkZjmTgGw=="   // sans paramètre, ou autre
   };
 
   var params = new URLSearchParams(window.location.search);
