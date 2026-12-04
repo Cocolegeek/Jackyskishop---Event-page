@@ -3,8 +3,7 @@
    Landing page. Design tokens d'abord, composants ensuite.
 
    Pour remplacer les illustrations provisoires par de vraies photos libres
-   de droits : déposer les fichiers dans /assets, puis changer --img-hero et
-   --img-atelier ci-dessous (et l'attribut src de l'image de la section atelier).
+   de droits : photos dans assets/photos (façade : hero, atelier : section événement).
    ========================================================================== */
 
 :root {
@@ -22,7 +21,6 @@
   --erreur: #b3261e;
 
   /* Images (illustrations provisoires) */
-  --img-hero: url("../assets/hero-placeholder.svg");
 
   /* Typographie. Polices système : aucune requête vers un tiers, ce qui
      est cohérent avec la politique de confidentialité de la page. */
@@ -100,14 +98,17 @@ p { margin: 0 0 1em; }
 }
 .hero__art {
   position: absolute; inset: -6% 0 0 0; z-index: -2;
-  background: var(--img-hero) 62% bottom / cover no-repeat;
   will-change: transform;
+}
+.hero__art img {
+  position: absolute; right: 0; top: 0; height: 100%; width: min(62%, 980px); object-fit: cover; object-position: 50% 60%;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 38%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 38%);
 }
 .hero::before { /* overlay de lisibilité */
   content: ""; position: absolute; inset: 0; z-index: -1;
   background:
-    linear-gradient(90deg, rgba(10, 26, 44, .78) 0%, rgba(10, 26, 44, .42) 45%, rgba(10, 26, 44, 0) 70%),
-    linear-gradient(180deg, rgba(10, 26, 44, .35) 0%, rgba(10, 26, 44, 0) 30%);
+    linear-gradient(180deg, rgba(10, 26, 44, .45) 0%, rgba(10, 26, 44, 0) 28%);
 }
 .hero__neige { /* transition organique vers la suite */
   position: absolute; left: 0; right: 0; bottom: -1px; width: 100%; height: clamp(40px, 7vw, 90px); z-index: 1;
@@ -119,9 +120,10 @@ p { margin: 0 0 1em; }
   display: flex; align-items: center; justify-content: space-between; gap: 1rem;
 }
 .logo { display: inline-flex; color: #fff; text-decoration: none; }
-.logo svg { height: 62px; width: auto; }
+.logo svg, .logo img { height: 62px; width: auto; }
 .nav { display: none; gap: 1.8rem; }
 .nav a {
+  text-shadow: 0 1px 8px rgba(10, 26, 44, .9);
   color: #fff; text-decoration: none; font-size: .95rem; font-weight: 600;
   padding: .3rem 0; border-bottom: 2px solid transparent;
   transition: border-color var(--rapide) ease;
@@ -180,7 +182,7 @@ p { margin: 0 0 1em; }
   display: grid; gap: var(--espace-4); align-items: center;
 }
 .photo { overflow: hidden; border-radius: var(--rayon) 6px var(--rayon) var(--rayon); box-shadow: var(--ombre); background: var(--beige); }
-.photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; transition: transform 900ms var(--courbe); }
+.photo img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; transition: transform 900ms var(--courbe); }
 .photo:hover img { transform: scale(1.05); }
 .kicker {
   display: flex; align-items: center; gap: .8rem; color: var(--orange-texte);
@@ -287,7 +289,7 @@ p { margin: 0 0 1em; }
 /* ---------- Tablette et plus ---------- */
 @media (min-width: 640px) {
   .nav { display: flex; }
-  .logo svg { height: 72px; }
+  .logo svg, .logo img { height: 72px; }
   .points ul { grid-template-columns: repeat(4, 1fr); padding: var(--espace-3) 1.25rem; }
   .points li:nth-child(odd) { border-right: 0; }
   .points li:nth-child(-n+2) { border-bottom: 0; }
@@ -308,7 +310,9 @@ p { margin: 0 0 1em; }
 @media (max-width: 639px) {
   body { font-size: 1rem; }
   .hero { min-height: 640px; }
-  .hero__art { background-position: 94% bottom; inset: -3% 0 0 0; }
+  .hero__art { inset: 0; }
+  .hero__art img { top: auto; bottom: 0; width: 100%; height: 52%; object-position: 50% 45%;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 40%); mask-image: linear-gradient(180deg, transparent 0, #000 40%); }
   .hero::before {
     background:
       linear-gradient(180deg, rgba(10, 26, 44, .78) 0%, rgba(10, 26, 44, .5) 48%, rgba(10, 26, 44, .12) 78%, rgba(10, 26, 44, 0) 100%);
@@ -319,7 +323,7 @@ p { margin: 0 0 1em; }
   .hero__infos li + li { padding-left: 0; border-left: 0; }
   .hero__cta .btn { width: 100%; justify-content: center; }
   .fleche-bas { display: none; }
-  .logo svg { height: 54px; }
+  .logo svg, .logo img { height: 54px; }
   .cadre-formulaire iframe { min-height: 620px; }
   body { padding-bottom: 0; }
 }
