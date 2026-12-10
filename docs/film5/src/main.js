@@ -186,7 +186,24 @@ head('Ce qu\'on mesure',57.1);
 /* ---------- 9. Verdict ---------- */
 SC('resultats',61,65);
 head('Le verdict',61.1);
-[['Échec','moins de 100 ventes','#f0523d',300],['Rentable','100 ventes','#e8a317',420],['Réussite','120 ventes + 480 contacts','#14a37f',540]].forEach(([n,d,c,h],i)=>A(`<div style="padding:34px 38px;border-top:12px solid ${c};border-radius:28px;height:${h}px;box-sizing:border-box"><div style="font:italic 350 84px/1 Fraunces;color:var(--encre)">${n}</div><div style="font:500 38px/1.3 Inter;color:var(--texte);margin-top:18px">${d}</div></div>`,`left:${120+i*430}px;top:${950-h}px;width:400px`,61.6+i*.6,{cls:'card',anim:'up',dy:140,d:.8,sfx:i==2?'hit':'pop',g:.8}));
+const GCX=800,GCY=840,GR=500,GW=96,GV=150,GA=v=>Math.PI+v/GV*Math.PI;
+const GSEG=[[0,100,'#f0523d'],[100,120,'#e8a317'],[120,150,'#14a37f']];
+const GT0=tb(62.0),GTD=3.2,GEND=135;
+const gv=t=>GEND*eo(prog(t,GT0,GTD));
+const gzone=v=>v<100?0:v<120?1:2;
+const GZ=[['Échec','moins de 100 ventes','#f0523d'],['Rentable','100 ventes','#e8a317'],['Réussite','120 ventes + 480 contacts','#14a37f']];
+{let c1=null,c2=null;for(let t=GT0;t<GT0+GTD+.5;t+=.005){const v=gv(t);if(c1===null&&v>=100)c1=t;if(c2===null&&v>=120)c2=t}cue(c1,'tick',.7);cue(c2,'ok',.8)}
+cvs(1920,1080,'left:0;top:0',61.3,(g,t)=>{
+  GSEG.forEach(([a,b,c],i)=>{const k=eo(prog(t,tb(61.4+i*.25),.7));g.globalAlpha=.9*k;g.strokeStyle=c;g.lineWidth=GW;g.lineCap='butt';
+    g.beginPath();g.arc(GCX,GCY,GR,GA(a)+.004,GA(a+(b-a)*k)-.004);g.stroke()});g.globalAlpha=1;
+  const v=gv(t),ang=GA(v),on=prog(t,GT0-.3,.4);
+  g.globalAlpha=on;g.strokeStyle='#10263e';g.lineWidth=14;g.lineCap='round';g.beginPath();g.moveTo(GCX,GCY);g.lineTo(GCX+Math.cos(ang)*(GR-30),GCY+Math.sin(ang)*(GR-30));g.stroke();
+  g.fillStyle='#10263e';g.beginPath();g.arc(GCX,GCY,34,0,7);g.fill();g.fillStyle='#fff';g.beginPath();g.arc(GCX,GCY,12,0,7);g.fill();g.globalAlpha=1});
+[[50,0,61.8],[110,1,62.1],[137,2,62.4]].forEach(([v,z,at])=>{const a=GA(v),x=GCX+Math.cos(a)*(GR+GW/2+70),y=GCY+Math.sin(a)*(GR+GW/2+70);const [n,d,c]=GZ[z];
+  const side=Math.cos(a)<-.2?'right':Math.cos(a)>.2?'left':'center';
+  A(`<div style="white-space:nowrap;text-align:${side=='right'?'right':side=='left'?'left':'center'};transform:translate(${side=='right'?'-100%':side=='left'?'0':'-50%'},-50%)"><div style="font:italic 350 64px/1 Fraunces;color:${c}">${n}</div><div style="font:500 34px/1.3 Inter;color:var(--texte);margin-top:6px">${d}</div></div>`,`left:${x}px;top:${y}px`,at,{anim:'fade',d:.5,sfx:'pop',g:.6})});
+const gw=A(`<div style="text-align:center;white-space:nowrap;width:900px;margin-left:-450px"><div class="gw" style="font:italic 350 130px/1 Fraunces;color:#f0523d">Échec</div></div>`,`left:${GCX}px;top:${GCY+70}px`,62.0,{anim:'fade',d:.4}).querySelector('.gw');
+tick(t=>{const z=gzone(gv(t));gw.textContent=GZ[z][0];gw.style.color=GZ[z][2]});
 
 /* ---------- 10. Final ---------- */
 titleScene(65,70.5,true);
