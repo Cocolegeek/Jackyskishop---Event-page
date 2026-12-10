@@ -187,8 +187,6 @@ head('Ce qu\'on mesure',57.1);
 SC('resultats',61,65);
 head('Le verdict',61.1);
 [['Échec','moins de 100 ventes','#f0523d',300],['Rentable','100 ventes','#e8a317',420],['Réussite','120 ventes + 480 contacts','#14a37f',540]].forEach(([n,d,c,h],i)=>A(`<div style="padding:34px 38px;border-top:12px solid ${c};border-radius:28px;height:${h}px;box-sizing:border-box"><div style="font:italic 350 84px/1 Fraunces;color:var(--encre)">${n}</div><div style="font:500 38px/1.3 Inter;color:var(--texte);margin-top:18px">${d}</div></div>`,`left:${120+i*430}px;top:${950-h}px;width:400px`,61.6+i*.6,{cls:'card',anim:'up',dy:140,d:.8,sfx:i==2?'hit':'pop',g:.8}));
-A(`<div style="font:700 28px Inter;letter-spacing:.14em;color:var(--doux)">LIMITES</div>`,'left:1500px;top:400px',63.2,{anim:'fade'});
-['Pas de groupe témoin','Lien copié = « direct »','30 % · 50 % : hypothèses'].forEach((s,i)=>A(`<div style="padding:18px 22px;font:600 34px/1.25 Inter;color:var(--encre)">${s}</div>`,`left:1500px;top:${460+i*130}px;width:380px`,63.3+i*.35,{cls:'card',anim:'left',dx:-40,d:.5,sfx:'tick',g:.6}));
 
 /* ---------- 10. Final ---------- */
 titleScene(65,70.5,true);
