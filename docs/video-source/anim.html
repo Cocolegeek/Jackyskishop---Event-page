@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<base href="../../">
+<title>Atelier des champions - animation</title>
+<style>
+@font-face{font-family:Fraunces;font-style:italic;font-weight:100 900;src:url(assets/fonts/fraunces-latin-opsz-italic.woff2) format("woff2")}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#f8f9fb;font-family:Inter,system-ui,sans-serif;color:#2b3846}
+#stage{position:relative;width:1920px;height:1080px;overflow:hidden;background:radial-gradient(1100px 700px at 88% 8%,#e8eff7 0,transparent 62%),radial-gradient(900px 600px at 4% 98%,#ecf0f5 0,transparent 62%),#f8f9fb}
+.abs{position:absolute}
+.sc{position:absolute;left:0;top:0;width:1920px;height:1080px;opacity:0}
+.card{background:#fff;border-radius:22px;box-shadow:0 18px 50px rgba(16,38,62,.10),0 2px 6px rgba(16,38,62,.06)}
+.ttl{font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:350;font-variation-settings:"opsz" 144;color:#10263e;letter-spacing:-.015em;line-height:1.04}
+.kick{font:600 19px Inter;letter-spacing:.2em;text-transform:uppercase;color:#6b7683;white-space:nowrap}
+.txt{font:400 30px/1.42 Inter;color:#2b3846}
+.mono{font-family:"DejaVu Sans Mono",monospace}
+.dot{display:inline-block;border-radius:50%}
+.chip{display:inline-block;font:600 18px Inter;letter-spacing:.08em;text-transform:uppercase;padding:6px 14px;border-radius:999px;background:#eef1f5;color:#4a5663}
+.nv{color:#10263e}
+/* HUD */
+#hudlogo{left:64px;top:36px;width:84px}
+.lens{top:44px;font:600 17px Inter;letter-spacing:.16em;text-transform:uppercase;padding:9px 18px;border-radius:999px;background:#e9edf2;color:#8a95a2;white-space:nowrap}
+.lens.on{background:#10263e;color:#fff}
+#pbar{left:0;bottom:0;height:5px;width:0;background:#10263e}
+#foot{left:64px;bottom:20px;font:400 16px Inter;color:#8a95a2;white-space:nowrap}
+/* generic bits */
+.arrow{stroke:#10263e;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.tag{display:inline-block;font:600 20px Inter;padding:4px 12px;border-radius:8px}
+.win{overflow:hidden;border-radius:18px;background:#fff;box-shadow:0 24px 70px rgba(16,38,62,.16),0 2px 8px rgba(16,38,62,.08)}
+.bar{height:48px;background:#eceff3;display:flex;align-items:center;padding:0 18px;gap:9px;border-bottom:1px solid #dde2e8}
+.bar i{width:13px;height:13px;border-radius:50%;display:block}
+.url{margin-left:14px;flex:1;height:30px;border-radius:15px;background:#fff;font:400 17px Inter;color:#4a5663;display:flex;align-items:center;padding:0 16px;white-space:nowrap;overflow:hidden}
+/* Brevo mock */
+.bhead{position:absolute;left:0;top:0;width:100%;height:64px;background:#d9f3c8;display:flex;align-items:center;justify-content:space-between;padding:0 28px}
+.bwm{font:600 40px Inter;letter-spacing:-1.5px;color:#0a7a52}
+.bic{display:flex;gap:14px;align-items:center}
+.bic b{width:30px;height:30px;border-radius:50%;background:#bfe6a8;display:block}
+.bic em{font:600 18px Inter;font-style:normal;background:#fff;border-radius:999px;padding:6px 16px;color:#10263e}
+.bview{position:absolute;left:0;top:64px;width:100%;height:576px;opacity:0;background:#fff}
+.brow{position:absolute;left:32px;width:1196px;height:60px;border:1px solid #e4e8ed;border-radius:12px;background:#fff;display:flex;align-items:center;padding:0 22px;font:600 23px Inter;color:#18222e}
+.brow .bd{margin-left:auto;font:400 19px Inter;color:#6b7683}
+.bdg{font:500 17px Inter;color:#3b5bdb;background:#e8edff;border-radius:7px;padding:3px 10px;margin-left:16px}
+.th{position:absolute;top:70px;font:600 19px Inter;color:#18222e}
+.co{position:absolute;left:1450px;top:330px;width:370px;opacity:0}
+.co .ttl{font-size:46px;margin:10px 0 18px}
+.co .txt{font-size:25px;line-height:1.45}
+.fchip{position:absolute;top:240px;width:300px;height:58px;border-radius:29px;font:600 22px Inter;display:flex;align-items:center;justify-content:center;gap:10px;letter-spacing:.01em}
+.fbase{background:#fff;color:#7a8592;box-shadow:0 4px 14px rgba(16,38,62,.08)}
+.fon{background:#10263e;color:#fff;opacity:0}
+.lchip{display:inline-block;font:500 19px Inter;background:#eef1f5;border-radius:8px;padding:4px 12px;margin:3px 6px 3px 0;color:#2b3846}
+.step{position:absolute;left:30px;width:790px;display:flex;gap:18px;align-items:flex-start;opacity:0}
+.step .ck{flex:none;width:34px;height:34px;border-radius:50%;background:#16a068;color:#fff;font:700 20px/34px Inter;text-align:center;margin-top:4px}
+.step h4{font:600 23px Inter;color:#18222e}
+.step p{font:400 20px/1.35 Inter;color:#4a5663}
+/* stepper S4 */
+.sn{position:absolute;top:150px;width:64px;height:64px;border-radius:50%;font:600 26px/60px Inter;text-align:center}
+.sn.b{border:3px solid #10263e;color:#10263e;background:#fff}
+.sn.f{background:#10263e;color:#fff;border:3px solid #10263e;opacity:0}
+.sl{position:absolute;top:226px;width:200px;text-align:center;font:600 19px Inter;color:#6b7683;letter-spacing:.04em}
+.vis{position:absolute;left:0;top:0;width:100%;height:100%;opacity:0}
+.sx{position:absolute;left:1290px;top:300px;width:520px;opacity:0}
+.sx .ttl{font-size:56px;margin:12px 0 22px}
+.sx .txt{font-size:28px}
+.cp{position:absolute;left:0;font:500 22px Inter;color:#18222e}
+</style></head>
+<body><div id="stage">
+<img id="hudlogo" class="abs" src="assets/logo-nuit.png">
+<div id="lenses"></div>
+<div id="pbar" class="abs"></div>
+<div id="foot" class="abs">Exercice pédagogique · Sorbonne, M2 Marketing digital · Les taux marqués « hypothèse » ne sont pas des données mesurées.</div>
+</div>
+<script>
+/* ============ moteur de timeline déterministe ============ */
+const E={out:t=>1-Math.pow(1-t,3),io:t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,lin:t=>t,back:t=>{const c=1.5;return 1+(c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2)}};
+const TW=new Map();
+const $=(s,r)=>(r||document).querySelector(s);
+function els(sel){return typeof sel==='string'?[...document.querySelectorAll(sel)]:(Array.isArray(sel)?sel:[sel])}
+function T(sel,t0,d,props,ease,stag){
+  els(sel).forEach((el,i)=>{
+    if(!TW.has(el))TW.set(el,{});const m=TW.get(el);
+    for(const k in props){(m[k]=m[k]||[]).push({t0:t0+i*(stag||0),d:Math.max(d,.0001),a:props[k][0],b:props[k][1],e:E[ease||'out']});m[k].sort((p,q)=>p.t0-q.t0)}
+  });
+}
+function val(arr,t){
+  if(t<=arr[0].t0)return arr[0].a;
+  let w=arr[0];for(const x of arr){if(x.t0<=t)w=x}
+  const p=Math.min(1,Math.max(0,(t-w.t0)/w.d));
+  if(typeof w.a==='number')return w.a+(w.b-w.a)*w.e(p);
+  return p>=1?w.b:w.a;
+}
+function render(t){
+  TW.forEach((m,el)=>{
+    const g=(k,d)=>m[k]?val(m[k],t):d;
+    const o=g('o',null),x=g('x',0),y=g('y',0),s=g('s',1),r=g('r',0);
+    if(o!==null)el.style.opacity=o;
+    if(m.x||m.y||m.s||m.r)el.style.transform=`translate(${x}px,${y}px) scale(${s}) rotate(${r}deg)`;
+    if(m.w)el.style.width=g('w')+'px';
+    if(m.h)el.style.height=g('h')+'px';
+    if(m.dash)el.style.strokeDashoffset=g('dash');
+    if(m.txt){const f=el.dataset.full;el.textContent=f.slice(0,Math.round(f.length*g('txt')))}
+    if(m.cnt)el.textContent=Math.round(g('cnt'));
+  });
+  // HUD
+  document.querySelectorAll('.lens').forEach(l=>{
+    const r=LENS[l.dataset.k]||[];l.classList.toggle('on',r.some(([a,b])=>t>=a&&t<b));
+  });
+  $('#pbar').style.width=(t/DUR*1920)+'px';
+}
+const DUR=120;
+/* ============ constantes ============ */
+const C={email:'#10263e',seo:'#2a6aa0',influence:'#6b4fa0',social:'#d0452f',qr:'#2f8f6a',direct:'#8a919a'};
+const S={s1:[0,6],s2:[6,19],s3:[19,31],s4:[31,50],s5:[50,64],s6:[64,88],s7:[88,98],s8:[98,112],s9:[112,120]};
+const LENS={strat:[S.s2,S.s3,S.s7,S.s8,S.s9].map(x=>x),fonct:[S.s4,S.s9],tech:[S.s5,S.s6,S.s9]};
+LENS.strat=[S.s2,S.s3,S.s7,S.s8,S.s9]; // [debut,fin]
+const stage=$('#stage');
+[['strat','Stratégie · pourquoi'],['fonct','Fonctionnel · quoi'],['tech','Technique · comment']].forEach(([k,l],i)=>{
+  const d=document.createElement('div');d.className='abs lens';d.dataset.k=k;d.textContent=l;d.style.left=(1920-64-[330,300,310].slice(i).reduce((a,b)=>a+b+12,0)+12)+'px';$('#lenses').appendChild(d);
+});
+function scene(id,[t0,t1],html){
+  const d=document.createElement('div');d.className='sc';d.id=id;d.innerHTML=html;stage.insertBefore(d,$('#hudlogo'));
+  if(id==='s1')T(d,0,.01,{o:[1,1]});else T(d,t0-.25,.6,{o:[0,1]},'lin');
+  T(d,t1-.3,.6,{o:[1,0]},'lin');
+  return d;
+}
+const fadeIn=(sel,t,d,dy,ease)=>T(sel,t,d||.7,{o:[0,1],y:[dy===undefined?26:dy,0]},ease||'out');
+const poemColor={Owned:'#e3ecf6',Paid:'#fbe6e1',Earned:'#ece6f6',Direct:'#eceef1'};
+
+/* ============ S1 : titre ============ */
+scene('s1',S.s1,`
+<img class="abs" id="s1logo" src="assets/logo-nuit.png" style="left:150px;top:150px;width:150px">
+<div class="abs kick" id="s1k" style="left:150px;top:350px">Dossier 2C · Drive-to-store · JackyskiShop</div>
+<div class="abs ttl" id="s1t" style="left:150px;top:395px;font-size:128px;width:900px">L'Atelier des champions</div>
+<div class="abs txt" id="s1s" style="left:150px;top:690px;width:820px;font-size:34px">Du clic à la caisse : comment un lien devient une inscription, puis une vente.</div>
+<div class="abs" id="s1c" style="left:150px;top:830px;font:500 22px Inter;color:#4a5663">Trois niveaux de lecture : <b style="color:#10263e">stratégique</b>, <b style="color:#10263e">fonctionnel</b>, <b style="color:#10263e">technique</b></div>
+<div class="abs card" id="s1p" style="left:1130px;top:150px;width:660px;height:760px;overflow:hidden;border-radius:30px;transform:rotate(1.6deg)"><img src="assets/photos/facade.jpg" style="width:100%;height:100%;object-fit:cover"></div>`);
+T('#s1logo',.2,.8,{o:[0,1],y:[20,0]});T('#s1k',.5,.7,{o:[0,1],y:[20,0]});T('#s1t',.7,1,{o:[0,1],y:[34,0]});
+T('#s1s',1.5,.8,{o:[0,1],y:[20,0]});T('#s1c',2.4,.8,{o:[0,1],y:[16,0]});T('#s1p',.3,1.2,{o:[0,1],y:[60,0],r:[3.5,1.6]});
+T('#hudlogo',6.2,.6,{o:[0,1]});T('#hudlogo',111.8,.4,{o:[1,0]});
+T('#lenses',6.2,.6,{o:[0,1]});T('#lenses',111.8,.4,{o:[1,0]});
+T('#foot',1,.8,{o:[0,1]});
+
+/* ============ S2 : objectif ============ */
+{const t=S.s2[0];
+scene('s2',S.s2,`
+<div class="abs kick" id="s2k" style="left:120px;top:130px">Stratégie · le point de départ</div>
+<div class="abs ttl" id="s2t" style="left:120px;top:165px;font-size:70px;white-space:nowrap">On part de l'objectif, pas de l'événement</div>
+${[['6','canaux de diffusion','email · SEO · influence · social · QR · direct',0],['800','inscrits','hypothèse : 50 % viennent',1],['400','visiteurs en boutique','hypothèse : 30 % achètent',2],['120','ventes attribuées','objectif · seuil de rentabilité à 100',3]].map(([n,l,f,i])=>`
+<div class="abs card s2c ${i==3?'navy':''}" id="s2c${i}" style="left:${120+i*440}px;top:320px;width:360px;height:270px;padding:28px 30px;${i==3?'background:#10263e':''}">
+  <div class="ttl" style="font-size:104px;${i==3?'color:#fff':''}">${n}</div>
+  <div style="font:600 27px Inter;margin-top:4px;${i==3?'color:#fff':'color:#18222e'}">${l}</div>
+  <div style="font:400 19px/1.35 Inter;margin-top:10px;${i==3?'color:#b9c6d6':'color:#6b7683'}">${f}</div></div>`).join('')}
+<svg class="abs" id="s2line" style="left:0;top:0" width="1920" height="1080"><path class="arrow" id="s2ap" d="M1620 640 H300 M330 618 L296 640 L330 662" stroke-dasharray="1500" style="stroke:#d0452f"/></svg>
+<div class="abs" id="s2l" style="left:120px;top:660px;font:600 24px Inter;color:#d0452f;letter-spacing:.02em">On calcule à rebours : de la vente vers les personnes à toucher</div>
+<div class="abs card" id="s2g1" style="left:120px;top:730px;width:810px;height:150px;padding:24px 30px">
+  <div class="kick" style="font-size:16px">Court terme · J à J+14</div>
+  <div class="ttl" style="font-size:42px;margin:6px 0 6px">≥ 120 ventes en boutique</div>
+  <div style="font:400 21px Inter;color:#4a5663">6 000 € ÷ 60 € de marge par panier = 100 ventes pour s'y retrouver</div></div>
+<div class="abs card" id="s2g2" style="left:990px;top:730px;width:810px;height:150px;padding:24px 30px">
+  <div class="kick" style="font-size:16px">Long terme · J+30</div>
+  <div class="ttl" style="font-size:42px;margin:6px 0 6px">≥ 480 nouveaux contacts consentants</div>
+  <div style="font:400 21px Inter;color:#4a5663">60 % des 800 inscrits ne sont pas encore dans la base emailing</div></div>
+<div class="abs ttl" id="s2f" style="left:120px;top:925px;font-size:44px;white-space:nowrap">Pour savoir d'où vient chaque inscrit : <span style="color:#d0452f">un formulaire Brevo par canal.</span></div>`);
+T('#s2k',t+.3,.6,{o:[0,1]});T('#s2t',t+.5,.9,{o:[0,1],y:[26,0]});
+[3,2,1,0].forEach((i,k)=>T('#s2c'+i,t+1.4+k*1.2,.8,{o:[0,1],x:[60,0],s:[.96,1]},'back'));
+T('#s2ap',t+6.4,1.4,{dash:[1500,0],o:[0,1]},'io');T('#s2l',t+6.9,.8,{o:[0,1]});
+T('#s2g1',t+8,.8,{o:[0,1],y:[24,0]});T('#s2g2',t+8.6,.8,{o:[0,1],y:[24,0]});
+T('#s2f',t+10.4,.9,{o:[0,1],y:[18,0]});
+}
+
+/* ============ S3 : canaux ============ */
+{const t=S.s3[0];
+const cards=[
+['Base emailing','Owned','Nos clients, déjà dans la base','?utm_source=email','email'],
+['SEO et fiche Google','Owned','Ceux qui cherchent un atelier près d’Avoriaz','?utm_source=seo','seo'],
+['Influence et vidéos','Earned','Les fondateurs donnent confiance','?utm_source=influence','influence'],
+['Social Ads géociblées','Paid','Élargir la base autour de la station','?utm_source=social','social'],
+['QR code en boutique','Owned','Les clients de passage, devant la vitrine','?utm_source=qr','qr'],
+['Lien copié, sans suivi','Direct','Un lien envoyé entre amis est classé « direct »','aucun paramètre','direct']];
+scene('s3',S.s3,`
+<div class="abs kick" style="left:120px;top:130px" id="s3k">Stratégie · le modèle POEM</div>
+<div class="abs ttl" id="s3t" style="left:120px;top:165px;font-size:70px;white-space:nowrap">Six chemins, six liens suivis</div>
+${cards.map((c,i)=>`<div class="abs card s3c" style="left:${120+(i%3)*580}px;top:${290+Math.floor(i/3)*300}px;width:520px;height:262px;padding:28px 32px">
+ <div style="display:flex;align-items:center;gap:14px"><span class="dot" style="width:20px;height:20px;background:${C[c[4]]}"></span><span class="ttl" style="font-size:40px">${c[0]}</span></div>
+ <span class="chip" style="position:absolute;right:28px;top:62px;background:${poemColor[c[1]]};color:#2b3846;font-size:15px;padding:4px 12px">${c[1]}</span>
+ <div style="font:400 24px/1.4 Inter;margin-top:30px;color:#3a4755;min-height:68px">${c[2]}</div>
+ <div class="mono" style="display:inline-block;margin-top:14px;font-size:22px;font-weight:700;padding:7px 14px;border-radius:9px;background:${C[c[4]]}18;color:${C[c[4]]}">${c[3]}</div></div>`).join('')}
+<div class="abs ttl" id="s3f" style="left:120px;top:925px;font-size:44px;white-space:nowrap">Même page, même offre : <span style="color:#10263e">seul le lien change.</span></div>`);
+T('#s3k',t+.3,.6,{o:[0,1]});T('#s3t',t+.5,.9,{o:[0,1],y:[26,0]});
+T('.s3c',t+1.4,.8,{o:[0,1],y:[34,0],s:[.97,1]},'out',.9);
+T('#s3f',t+8,.9,{o:[0,1],y:[18,0]});
+}
+
+/* ============ S4 : parcours fonctionnel ============ */
+{const t=S.s4[0];
+const st=[
+['Découvre','Elle découvre l’événement','Par l’un des six chemins. Une page, une promesse : un diagnostic gratuit de son matériel, le samedi 30 janvier à Avoriaz.'],
+['S’inscrit','Elle s’inscrit','Un seul champ : son email. Une case de consentement, non cochée par défaut. C’est gratuit et sans compte.'],
+['Invitation','Elle reçoit l’invitation','5 janvier, J-25 : l’email rappelle l’offre et renvoie vers la page.'],
+['Rappel','Puis le rappel','25 janvier, J-5 : les horaires sont précisés dans cet email.'],
+['Vient','Elle vient à l’atelier','Diagnostic gratuit, conseils, essais. Son passage est pointé : liste d’émargement ou QR code de check-in.'],
+['Achète','Elle achète, bon en main','Un fartage offert dès 100 € d’achat, jusqu’au 13 février. En caisse, on recueille son email : la base grandit.']];
+const T0=[.6,3.8,7.0,10.2,13.4,16.2];
+const xs=i=>150+i*(1620/5);
+scene('s4',S.s4,`
+<div class="abs" style="left:150px;top:182px;width:1620px;height:4px;background:#d5dbe2"></div>
+<div class="abs" id="s4prog" style="left:150px;top:182px;width:0;height:4px;background:#10263e"></div>
+${st.map((s,i)=>`<div class="sn b" style="left:${xs(i)-32}px">${i+1}</div><div class="sn f" id="s4f${i}" style="left:${xs(i)-32}px">${i+1}</div><div class="sl" style="left:${xs(i)-100}px">${s[0]}</div>`).join('')}
+<div class="abs win" id="s4frame" style="left:120px;top:300px;width:1100px;height:700px;border-radius:22px">
+  <div class="vis" id="v1"><div class="bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><div class="url">cocolegeek.github.io/Jackyskishop---Event-page/</div></div><img id="v1i" src="docs/captures/landing-desktop.jpg" style="position:absolute;left:0;top:48px;width:1100px"></div>
+  <div class="vis" id="v2" style="background:#eef1f5"><div class="bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><div class="url">cocolegeek.github.io/Jackyskishop---Event-page/#inscription</div></div>
+    <div class="abs ttl" style="left:0;top:80px;width:1100px;text-align:center;font-size:54px">Inscrivez-vous</div>
+    <div class="abs" style="left:0;top:150px;width:1100px;text-align:center;font:400 24px Inter;color:#4a5663">Recevez l’invitation et le rappel par email.</div>
+    <div class="abs" style="left:250px;top:215px;width:600px;height:400px;background:#fff;border-radius:14px;padding:34px 40px;box-shadow:0 10px 30px rgba(16,38,62,.08)">
+      <div style="font:700 30px Inter;color:#3a4556">Inscrivez-vous !</div>
+      <div style="font:700 20px Inter;color:#3a4556;margin-top:22px">Votre email<span style="color:#d33">*</span></div>
+      <div style="margin-top:8px;height:52px;border:1.5px solid #cdd3da;border-radius:6px;padding:0 14px;font:400 22px/49px Inter;color:#18222e" id="s4em" data-full="camille.dupont@exemple.fr"></div>
+      <div style="display:flex;gap:12px;margin-top:22px;align-items:flex-start"><div style="position:relative;flex:none;width:26px;height:26px;border:2px solid #98a2ad;border-radius:5px;margin-top:3px"><div id="s4tick" style="position:absolute;inset:-2px;background:#10263e;border-radius:5px;color:#fff;font:700 20px/26px Inter;text-align:center;opacity:0">✓</div></div>
+        <div style="font:700 17px/1.4 Inter;color:#3a4556">J’accepte de recevoir des emails de JackyskiShop au sujet de l’Atelier des champions. Je peux me désinscrire à tout moment<span style="color:#d33">*</span></div></div>
+      <div id="s4btn" style="margin-top:22px;display:inline-block;background:#10263e;color:#fff;font:700 20px Inter;padding:12px 28px;border-radius:999px">Je m’inscris</div></div>
+    <div class="abs" id="s4toast" style="left:350px;top:640px;background:#16a068;color:#fff;font:600 24px Inter;padding:14px 30px;border-radius:12px;opacity:0">✓ Inscription enregistrée</div>
+  </div>
+  <div class="vis" id="v3"><img id="v3i" src="docs/captures/email-invitation-bureau.jpg" style="position:absolute;left:0;top:0;width:1100px"><div class="abs" style="left:24px;bottom:24px;background:#10263e;color:#fff;font:600 22px Inter;padding:10px 20px;border-radius:12px">J-25 · 5 janvier</div></div>
+  <div class="vis" id="v4"><img id="v4i" src="docs/captures/email-rappel-bureau.jpg" style="position:absolute;left:0;top:0;width:1100px"><div class="abs" style="left:24px;bottom:24px;background:#10263e;color:#fff;font:600 22px Inter;padding:10px 20px;border-radius:12px">J-5 · 25 janvier</div></div>
+  <div class="vis" id="v5"><img src="assets/photos/atelier.jpg" style="position:absolute;left:-30px;top:0;width:1160px;height:700px;object-fit:cover">
+    <div class="abs" style="left:34px;bottom:34px;width:640px;background:rgba(255,255,255,.96);border-radius:18px;padding:22px 28px"><div style="font:700 26px Inter;color:#10263e">Samedi 30 janvier · Avoriaz</div><div style="font:400 22px/1.4 Inter;margin-top:6px">Fartage, carres, réglage DIN. Passage pointé : le contact reçoit le tag <b>« présent »</b> dans Brevo.</div></div></div>
+  <div class="vis" id="v6" style="background:#eef1f5">
+    <div class="abs" id="s4bon" style="left:160px;top:130px;width:780px;height:330px;background:#fff;border-radius:20px;box-shadow:0 14px 40px rgba(16,38,62,.12);padding:36px 44px;border-left:14px solid #10263e">
+      <div class="kick">Bon pour les inscrits</div>
+      <div class="ttl" style="font-size:62px;margin:14px 0 14px">Un fartage offert</div>
+      <div style="font:400 26px/1.4 Inter">pour tout achat de <b>100 €</b> ou plus en boutique, du 30 janvier au 13 février 2027.</div></div>
+    <div class="abs" id="s4k1" style="left:160px;top:500px;width:780px;display:flex;gap:20px">
+      <div style="flex:1;background:#fff;border-radius:16px;padding:20px 24px;box-shadow:0 8px 24px rgba(16,38,62,.08)"><div style="font:600 18px Inter;letter-spacing:.14em;text-transform:uppercase;color:#6b7683">En caisse</div><div style="font:600 25px/1.35 Inter;margin-top:6px">Bon présenté → vente attribuée</div></div>
+      <div style="flex:1;background:#fff;border-radius:16px;padding:20px 24px;box-shadow:0 8px 24px rgba(16,38,62,.08)"><div style="font:600 18px Inter;letter-spacing:.14em;text-transform:uppercase;color:#6b7683">En caisse</div><div style="font:600 25px/1.35 Inter;margin-top:6px">Email recueilli → contact en plus</div></div></div>
+  </div>
+</div>
+${st.map((s,i)=>`<div class="sx" id="sx${i}"><div class="kick">Étape ${i+1} sur 6</div><div class="ttl">${s[1]}</div><div class="txt">${s[2]}</div></div>`).join('')}
+`);
+T('#s4frame',t+.1,.9,{o:[0,1],y:[40,0]});
+T('#s4prog',t+T0[0],.01,{w:[0,0]});
+st.forEach((s,i)=>{
+  const a=t+T0[i], b=i<5?t+T0[i+1]:S.s4[1]+1;
+  T('#s4f'+i,a,.45,{o:[0,1],s:[.7,1]},'back');
+  if(i>0)T('#s4prog',a-.9,1,{w:[xs(i-1)-150,xs(i)-150]},'io');
+  T('#sx'+i,a+.1,.6,{o:[0,1],y:[24,0]});if(i<5)T('#sx'+i,b-.3,.4,{o:[1,0]});
+  T('#v'+(i+1),a-.05,.5,{o:[0,1]},'lin');if(i<5)T('#v'+(i+1),b-.1,.5,{o:[1,0]},'lin');
+});
+T('#v1i',t+T0[0],3.4,{y:[48,-110]},'io');
+// form typing
+T('#s4em',t+T0[1]+.5,1.6,{txt:[0,1]},'lin');T('#s4tick',t+T0[1]+2.2,.3,{o:[0,1],s:[.5,1]},'back');
+T('#s4btn',t+T0[1]+2.8,.2,{s:[1,.94]});T('#s4btn',t+T0[1]+3.0,.25,{s:[.94,1]});T('#s4toast',t+T0[1]+3.0,.4,{o:[0,1],y:[14,0]});
+T('#v3i',t+T0[2],3.2,{y:[0,-520]},'io');T('#v4i',t+T0[3],3.2,{y:[0,-480]},'io');
+T('#s4bon',t+T0[5],.7,{o:[0,1],y:[30,0]});T('#s4k1',t+T0[5]+1,.7,{o:[0,1],y:[22,0]});
+}
+
+/* ============ S5 : la landing choisit le formulaire ============ */
+{const t=S.s5[0];
+const code=[
+['// 1 · lire le canal dans l’adresse',0],
+['const canal = params.get("utm_source")',1],
+['             || "direct";',1],
+['// 2 · prendre le formulaire de ce canal',0],
+['const url = FORMULAIRES[canal];',1],
+['// 3 · l’afficher dans la page',0],
+['iframe.src = url;',1]];
+scene('s5',S.s5,`
+<div class="abs kick" style="left:120px;top:130px" id="s5k">Technique · côté page</div>
+<div class="abs ttl" id="s5t" style="left:120px;top:165px;font-size:70px;white-space:nowrap">La page choisit le bon formulaire</div>
+<div id="s5A">
+ <div class="abs win" id="s5w" style="left:120px;top:300px;width:900px;height:600px">
+  <div class="bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><div class="url" style="font-size:18px"><span>…/Event-page/</span><span id="s5u1" data-full="?utm_source=social" style="color:#d0452f;font-weight:700"></span></div></div>
+  <img src="assets/logo-nuit.png" style="position:absolute;left:34px;top:70px;width:70px">
+  <div class="ttl" style="position:absolute;left:34px;top:160px;font-size:58px">L’Atelier des champions</div>
+  <div style="position:absolute;left:34px;top:240px;font:400 20px Inter;color:#5b6672">Faites contrôler vos skis gratuitement.</div>
+  <div id="s5ifr" style="position:absolute;left:34px;top:300px;width:832px;height:250px;border:3px dashed #b8c2cd;border-radius:14px;background:#f6f7f9">
+    <div id="s5ph" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:500 21px Inter;color:#7a8592">iframe · formulaire en attente…</div>
+    <div id="s5form" style="position:absolute;inset:0;opacity:0;background:#fff;border-radius:10px;padding:22px 28px">
+      <div style="font:700 24px Inter;color:#3a4556">Inscrivez-vous !</div>
+      <div style="margin-top:14px;height:42px;border:1.5px solid #cdd3da;border-radius:6px"></div>
+      <div style="margin-top:14px;font:600 16px Inter;color:#3a4556">☐ J’accepte de recevoir des emails de JackyskiShop…</div>
+      <div style="position:absolute;right:20px;top:18px;background:${C.social};color:#fff;font:700 15px Inter;padding:5px 12px;border-radius:8px">Brevo · Inscription à l’event - Social Ads</div></div></div>
+ </div>
+ <div class="abs" id="s5res" style="left:120px;top:925px;font:600 25px Inter;color:#10263e">canal = <span class="mono" style="color:${C.social}">social</span> &nbsp;→&nbsp; formulaire « Social Ads » &nbsp;→&nbsp; liste « Inscrits - Social Ads »</div>
+ <div class="abs" id="s5code" style="left:1070px;top:300px;width:730px;height:600px;background:#10263e;border-radius:22px;padding:34px 36px;box-shadow:0 24px 70px rgba(16,38,62,.25)">
+  <div style="font:600 16px Inter;letter-spacing:.18em;color:#8da2bb;margin-bottom:20px">JS/MAIN.JS</div>
+  ${code.map((c,i)=>`<div class="mono s5l" id="s5l${i}" style="font-size:${c[1]?24:21}px;line-height:${c[1]?'44px':'48px'};white-space:pre;color:${c[1]?'#f1f5fa':'#7f95b0'};border-radius:8px;padding:0 10px;margin-left:-10px">${c[0].replace(/utm_source/,'<span style="color:#ff9b87">utm_source</span>').replace(/"direct"/,'<span style="color:#9ad7b9">"direct"</span>')}</div>`).join('')}
+ </div>
+</div>
+<div id="s5B" style="opacity:0">
+ <div class="abs card" id="s5b1" style="left:120px;top:300px;width:810px;height:500px;padding:40px 44px">
+  <div class="kick" style="color:#d0452f">Un formulaire unique</div>
+  <svg width="720" height="190" style="margin-top:20px"><rect x="0" y="50" width="190" height="90" rx="14" fill="#eef1f5"/><text x="95" y="90" text-anchor="middle" font-family="Inter" font-weight="600" font-size="19" fill="#18222e">Page</text><text x="95" y="118" text-anchor="middle" class="mono" font-size="15" fill="#d0452f">?utm_source=social</text>
+   <path d="M200 95 H360" stroke="#10263e" stroke-width="3" stroke-dasharray="8 8"/><path d="M270 70 L300 120 M300 70 L270 120" stroke="#d0452f" stroke-width="6" stroke-linecap="round"/>
+   <rect x="380" y="50" width="190" height="90" rx="14" fill="#eef1f5"/><text x="475" y="102" text-anchor="middle" font-family="Inter" font-weight="600" font-size="19" fill="#18222e">Formulaire</text></svg>
+  <div class="ttl" style="font-size:46px;margin:26px 0 12px">Le canal se perd</div>
+  <div style="font:400 25px/1.45 Inter;color:#3a4755">Un formulaire intégré ne reçoit pas les paramètres UTM de la page : Brevo ne sait pas d’où vient l’inscrit.</div></div>
+ <div class="abs card" id="s5b2" style="left:990px;top:300px;width:810px;height:500px;padding:40px 44px">
+  <div class="kick" style="color:#16a068">Un formulaire par canal</div>
+  <svg width="720" height="190" style="margin-top:20px"><rect x="0" y="50" width="190" height="90" rx="14" fill="#eef1f5"/><text x="95" y="90" text-anchor="middle" font-family="Inter" font-weight="600" font-size="19" fill="#18222e">Page</text><text x="95" y="118" text-anchor="middle" class="mono" font-size="15" fill="#d0452f">?utm_source=social</text>
+   <path d="M200 95 H360" stroke="#10263e" stroke-width="3"/><path d="M350 80 L368 95 L350 110" stroke="#10263e" stroke-width="3" fill="none" stroke-linecap="round"/>
+   <rect x="380" y="50" width="190" height="90" rx="14" fill="${C.social}22"/><text x="475" y="90" text-anchor="middle" font-family="Inter" font-weight="600" font-size="19" fill="#18222e">Formulaire</text><text x="475" y="118" text-anchor="middle" font-family="Inter" font-size="17" fill="${C.social}">Social Ads</text>
+   <path d="M575 95 H620" stroke="#10263e" stroke-width="3"/><circle cx="660" cy="95" r="34" fill="#16a068"/><path d="M644 95 L656 108 L678 80" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <div class="ttl" style="font-size:46px;margin:26px 0 12px">Le canal devient la liste</div>
+  <div style="font:400 25px/1.45 Inter;color:#3a4755">C’est la page qui lit l’UTM et charge le bon formulaire. Chaque formulaire écrit dans sa propre liste.</div></div>
+ <div class="abs ttl" id="s5f" style="left:120px;top:925px;font-size:42px;white-space:nowrap">La limite : un lien copié sans UTM tombe dans <span style="color:${C.direct}">« direct ».</span></div>
+</div>`);
+T('#s5k',t+.3,.6,{o:[0,1]});T('#s5t',t+.5,.9,{o:[0,1],y:[26,0]});
+T('#s5w',t+1,.8,{o:[0,1],y:[30,0]});
+T('#s5u1',t+2,1.5,{txt:[0,1]},'lin');
+T('#s5code',t+3.2,.8,{o:[0,1],x:[40,0]});
+// surlignage lignes
+const hl=[[1,2],[4],[6]];const hlT=[3.8,5.4,6.8];
+document.querySelectorAll('.s5l').forEach(l=>{l.style.background='transparent'});
+// highlight via opacity of overlay
+hl.forEach((g,k)=>{g.forEach(ix=>{const l=$('#s5l'+ix);l.style.position='relative';const ov=document.createElement('div');ov.style.cssText='position:absolute;inset:0;background:rgba(255,255,255,.14);border-radius:8px;opacity:0';ov.className='ov';l.insertBefore(ov,l.firstChild);T(ov,t+hlT[k],.3,{o:[0,1]},'lin');T(ov,t+hlT[k]+1.4,.3,{o:[1,0]},'lin');});});
+T('#s5ph',t+6.9,.3,{o:[1,0]});T('#s5form',t+7,.6,{o:[0,1],y:[16,0]});
+T('#s5res',t+8,.8,{o:[0,1],y:[14,0]});
+T('#s5A',t+9.6,.5,{o:[1,0]},'lin');T('#s5B',t+10,.6,{o:[0,1]},'lin');
+T('#s5b1',t+10.1,.7,{o:[0,1],y:[24,0]});T('#s5b2',t+11.2,.7,{o:[0,1],y:[24,0]});T('#s5f',t+12.4,.8,{o:[0,1],y:[16,0]});
+T('#s5A',t-1,.01,{o:[1,1]});
+}
+
+/* ============ S6 : Brevo ============ */
+{const t=S.s6[0];
+const forms=[['Email','email'],['SEO et Google local','seo'],['Influence','influence'],['Social Ads','social'],['QR boutique','qr'],['Direct','direct']];
+const lists=[['Inscrits - email',4,'email',4],['Inscrits - SEO et Google local',5,'seo',2],['Inscrits - influence',6,'influence',1],['Inscrits - Social Ads',7,'social',3],['Inscrits - QR boutique',8,'qr',2],['Inscrits - direct',9,'direct',1]];
+const ch=['① Formulaire','② Liste par canal','③ Campagne','④ Rapports'];
+const recip=lists.map(l=>`<span class="lchip">${l[0]}</span>`).join('');
+scene('s6',S.s6,`
+<div class="abs kick" style="left:120px;top:100px" id="s6k">Technique · côté Brevo</div>
+<div class="abs ttl" id="s6t" style="left:120px;top:132px;font-size:64px;white-space:nowrap">Brevo reçoit, trie et envoie</div>
+${ch.map((c,i)=>`<div class="fchip fbase" style="left:${120+i*330}px">${c}</div><div class="fchip fon" id="s6fo${i}" style="left:${120+i*330}px">${c}</div>`).join('')}
+<div class="abs win" id="s6w" style="left:120px;top:330px;width:1260px;height:640px;border-radius:18px">
+ <div class="bhead"><span class="bwm">Brevo</span><span class="bic"><em>◆ Ask AI</em><b></b><b></b><b></b></span></div>
+ <div class="bview" id="bvA">
+  <div style="position:absolute;left:32px;top:14px;font:600 40px Inter;color:#18222e">Forms</div>
+  <div style="position:absolute;left:32px;top:78px;font:600 21px Inter;color:#18222e;border-bottom:3px solid #10263e;padding-bottom:8px">Sign-up</div>
+  <div style="position:absolute;left:150px;top:78px;font:500 21px Inter;color:#6b7683">Unsubscribe</div>
+  <div style="position:absolute;left:300px;top:78px;font:500 21px Inter;color:#6b7683">Profile update</div>
+  ${forms.map((f,i)=>`<div class="brow fr" style="top:${130+i*74}px"><span class="dot" style="width:16px;height:16px;background:${C[f[1]]};margin-right:16px"></span>Inscription à l’event - ${f[0]}<span class="bdg">Standard form</span><span class="bd">→ Inscrits - ${f[0].replace('Email','email').replace('Influence','influence').replace('Direct','direct')}</span></div>`).join('')}
+ </div>
+ <div class="bview" id="bvB">
+  <div style="position:absolute;left:32px;top:14px;width:320px;height:46px;border:1.5px solid #cfd6de;border-radius:10px;font:400 19px/43px Inter;color:#8a95a2;padding-left:16px">⌕ Search a list name or ID</div>
+  <div style="position:absolute;left:372px;top:14px;width:290px;height:46px;border:1.5px solid #cfd6de;border-radius:10px;font:500 19px/43px Inter;color:#18222e;padding-left:16px">All folders (7 lists) ▾</div>
+  <div style="position:absolute;left:980px;top:16px;font:600 18px Inter;color:#16a068;background:#e6f7ee;border-radius:999px;padding:9px 18px">● Inscriptions entrantes</div>
+  <div class="th" style="left:54px">Lists</div><div class="th" style="left:490px">ID</div><div class="th" style="left:600px">Folder</div><div class="th" style="left:960px">Contacts</div>
+  ${lists.map((l,i)=>`<div class="brow lr" style="top:${106+i*68}px;height:60px"><span style="width:440px;text-decoration:underline;font-weight:600">${l[0]}</span><span style="width:110px;font-weight:400;color:#4a5663">#${l[1]}</span><span style="width:360px;font-weight:400;color:#4a5663">Atelier des champions</span><span class="cnt mono" id="cnt${i}" style="font-weight:700;font-size:26px;color:#10263e">0</span></div>`).join('')}
+  <div style="position:absolute;left:32px;top:520px;font:italic 400 18px Inter;color:#8a95a2">Illustration : le nombre de contacts est un exemple.</div>
+  <div id="dots"></div>
+ </div>
+ <div class="bview" id="bvC">
+  <div style="position:absolute;left:32px;top:16px;font:500 22px Inter;color:#6b7683">Email campaigns &nbsp;/&nbsp; <b style="color:#18222e;font-weight:600">Create an email campaign</b></div>
+  <div class="step" id="cs0" style="top:68px"><div class="ck">✓</div><div><h4>Campaign name</h4><p>Invitation · J-25</p></div></div>
+  <div class="step" id="cs1" style="top:136px"><div class="ck">✓</div><div><h4>Sender</h4><p>JackyskiShop</p></div></div>
+  <div class="step" id="cs2" style="top:204px"><div class="ck">✓</div><div><h4>Recipients</h4><div style="margin-top:4px;width:690px">${recip}</div></div></div>
+  <div class="step" id="cs3" style="top:324px"><div class="ck">✓</div><div><h4>Subject</h4><p><b>Samedi 30 janvier : on contrôle vos skis à Avoriaz</b></p><p style="margin-top:4px"><span style="color:#8a95a2">Preview :</span> Diagnostic gratuit, essais et un fartage offert</p></div></div>
+  <div class="step" id="cs4" style="top:442px"><div class="ck">✓</div><div><h4>Content</h4><p>Email HTML · bouton « Je m’inscris à l’événement »</p></div></div>
+  <div class="step" id="cs5" style="top:510px"><div class="ck" style="background:#10263e">⏱</div><div><h4>Schedule</h4><p>5 janvier 2027</p></div></div>
+  <div style="position:absolute;left:880px;top:20px;width:340px;height:530px;border-radius:14px;overflow:hidden;box-shadow:0 10px 30px rgba(16,38,62,.15);background:#f6f7f8" id="cth"><img id="cthi" src="docs/captures/email-invitation-bureau.jpg" style="width:340px;position:absolute;left:0;top:0"></div>
+ </div>
+</div>
+<div class="co" id="co0"><div class="kick">① Formulaire</div><div class="ttl">Un formulaire par canal</div><div class="txt">Chacun écrit dans sa propre liste. C’est le seul moyen de garder la trace du canal.</div></div>
+<div class="co" id="co1"><div class="kick">② Liste</div><div class="ttl">Une liste par canal</div><div class="txt">Chaque inscription arrive dans la liste de son chemin. Le consentement est obligatoire pour y entrer.</div></div>
+<div class="co" id="co2"><div class="kick">③ Campagne</div><div class="ttl">Une cible, deux envois</div><div class="txt">Invitation le 5 janvier, rappel le 25. Objet et pré-entête soignés : on lit les clics, pas les ouvertures.</div></div>
+<div class="co" id="co3" style="top:620px;width:370px"><div class="kick">④ Rapports</div><div class="txt" style="font-size:25px;margin-top:8px">Clics par lien, désinscriptions, contacts ajoutés : de quoi relier chaque canal à son résultat.</div></div>
+`);
+T('#s6k',t+.3,.6,{o:[0,1]});T('#s6t',t+.5,.9,{o:[0,1],y:[26,0]});
+T('.fbase',t+.9,.6,{o:[0,1],y:[14,0]},'out',.12);
+T('#s6w',t+1,.9,{o:[0,1],y:[34,0]});
+const vA=[t+1.4,t+8.6],vB=[t+8.4,t+16.6],vC=[t+16.4,t+25.2];
+// vues
+T('#bvA',vA[0],.5,{o:[0,1]},'lin');T('#bvA',vA[1],.5,{o:[1,0]},'lin');
+T('#bvB',vB[0],.5,{o:[0,1]},'lin');T('#bvB',vB[1],.5,{o:[1,0]},'lin');
+T('#bvC',vC[0],.5,{o:[0,1]},'lin');
+// flow chips
+T('#s6fo0',vA[0],.4,{o:[0,1]},'lin');T('#s6fo0',vB[0],.4,{o:[1,0]},'lin');
+T('#s6fo1',vB[0],.4,{o:[0,1]},'lin');T('#s6fo1',vC[0],.4,{o:[1,0]},'lin');
+T('#s6fo2',vC[0],.4,{o:[0,1]},'lin');T('#s6fo2',t+21.6,.4,{o:[1,0]},'lin');
+T('#s6fo3',t+21.6,.4,{o:[0,1]},'lin');
+// callouts
+T('#co0',vA[0]+.4,.7,{o:[0,1],y:[24,0]});T('#co0',vA[1]-.2,.4,{o:[1,0]},'lin');
+T('#co1',vB[0]+.4,.7,{o:[0,1],y:[24,0]});T('#co1',vB[1]-.2,.4,{o:[1,0]},'lin');
+T('#co2',vC[0]+.4,.7,{o:[0,1],y:[24,0]});
+T('#co3',t+21.8,.7,{o:[0,1],y:[24,0]});
+// vue A : lignes
+T('.fr',vA[0]+.6,.6,{o:[0,1],x:[-40,0]},'out',.55);
+// vue B : lignes + dots
+T('.lr',vB[0]+.5,.5,{o:[0,1],y:[16,0]},'out',.12);
+const seq=[];lists.forEach((l,i)=>{for(let k=0;k<l[3];k++)seq.push(i)});
+// entrelacer
+const order=[3,0,4,1,0,3,5,0,1,2,3,4,0].slice(0,13);
+const cntSeen=Array(6).fill(0);
+const dd=$('#dots');
+order.forEach((li,n)=>{
+  const t1=vB[0]+2+n*.5;
+  const dot=document.createElement('div');dot.className='abs';dot.style.cssText=`left:1010px;top:30px;width:22px;height:22px;border-radius:50%;background:${C[lists[li][2]]};opacity:0`;dd.appendChild(dot);
+  const ty=106+li*68+30-11-30+30; // vers la cellule contacts
+  T(dot,t1,.55,{o:[1,1],x:[0,-8],y:[0,ty-30]},'io');T(dot,t1+.5,.1,{o:[1,0]},'lin');T(dot,t1-.01,.01,{o:[0,1]});
+  T('#cnt'+li,t1+.5,.01,{cnt:[cntSeen[li],cntSeen[li]+1]});cntSeen[li]++;
+});
+// dot x target: cellule contacts ~ x=980 ; départ 1010 -> 975
+// vue C : étapes + vignette
+[0,1,2,3,4,5].forEach(i=>T('#cs'+i,vC[0]+.7+i*.9,.6,{o:[0,1],x:[-30,0]}));
+T('#cth',vC[0]+.5,.7,{o:[0,1],y:[24,0]});T('#cthi',vC[0]+2,5,{y:[0,-120]},'io');
+}
+
+/* ============ S7 : calendrier ============ */
+{const t=S.s7[0];
+const pts=[[0,'16 déc.','J-45','SEO et fiche Google','Annonce de l’événement',C.seo,'a',0],[20,'5 janv.','J-25','Email Brevo','Invitation, juste après la rentrée',C.email,'b',1],[26,'11 janv.','J-19','Social Ads','Lancement du ciblage local',C.social,'a',0],[40,'25 janv.','J-5','Email Brevo','Rappel',C.email,'b',1],[45,'30 janv.','J','Boutique','Événement, émargement, emails recueillis en caisse','#10263e','a',0],[59,'13 févr.','J+14','Boutique','Fin de validité du bon',C.qr,'b',0],[75,'1er mars','J+30','Brevo','Comptage final des contacts',C.email,'a',0]];
+const X=d=>200+d/75*1520;
+scene('s7',S.s7,`
+<div class="abs kick" style="left:120px;top:130px" id="s7k">Stratégie · le calendrier</div>
+<div class="abs ttl" id="s7t" style="left:120px;top:165px;font-size:70px;white-space:nowrap">De l’annonce au comptage final</div>
+<div class="abs" style="left:200px;top:588px;width:1520px;height:6px;border-radius:3px;background:#d5dbe2"></div>
+<div class="abs" id="s7line" style="left:200px;top:588px;width:0;height:6px;border-radius:3px;background:#10263e"></div>
+${pts.map((p,i)=>{const x=X(p[0]);const up=p[6]=='a';return `
+<div class="abs s7p" id="s7p${i}" style="left:${x-17}px;top:574px;width:34px;height:34px;border-radius:50%;background:${p[7]?p[5]:'#fff'};border:5px solid ${p[5]}"></div>
+<div class="abs card s7c" id="s7c${i}" style="left:${Math.min(Math.max(x-175,60),1920-60-350)}px;top:${up?300:650}px;width:350px;height:${up?230:240}px;padding:22px 26px;${p[7]?'border-top:6px solid '+p[5]:''}">
+  <div style="display:flex;justify-content:space-between;align-items:baseline"><span class="ttl" style="font-size:46px">${p[1]}</span><span class="chip" style="font-size:15px">${p[2]}</span></div>
+  <div style="font:700 21px Inter;color:${p[5]};margin-top:10px">${p[7]?'✉ ':''}${p[3]}</div>
+  <div style="font:400 22px/1.38 Inter;margin-top:6px;color:#3a4755">${p[4]}</div></div>`}).join('')}
+<div class="abs" id="s7f" style="left:120px;top:965px;font:italic 400 21px Inter;color:#6b7683">Les emails de l’exercice partent uniquement vers les adresses des membres du groupe.</div>`);
+T('#s7k',t+.3,.6,{o:[0,1]});T('#s7t',t+.5,.9,{o:[0,1],y:[26,0]});
+T('#s7line',t+1.2,6.8,{w:[0,1520]},'lin');
+pts.forEach((p,i)=>{const a=t+1.2+p[0]/75*6.8;T('#s7p'+i,a-.1,.35,{o:[0,1],s:[.4,1]},'back');T('#s7c'+i,a,.6,{o:[0,1],y:[p[6]=='a'?-18:18,0]});});
+T('#s7f',t+8,.8,{o:[0,1]});
+}
+
+/* ============ S8 : mesure ============ */
+{const t=S.s8[0];
+const ok=[['D’où vient chaque inscrit','une liste Brevo par canal'],['Qui a cliqué sur l’invitation','clics par lien, pas les ouvertures'],['Qui est venu','émargement, QR de check-in, tag « présent »'],['Quelles ventes ont suivi','bon présenté en caisse + email recueilli']];
+const ko=[['Que le canal a causé l’inscription','les liens copiés tombent en « direct »'],['Que les ouvertures sont fiables','Apple Mail les gonfle'],['Que l’événement a causé l’achat','pas de groupe témoin'],['Que nos taux sont acquis','30 % et 50 % restent des hypothèses']];
+const col=(arr,c,sym)=>arr.map((r,i)=>`<div class="s8r" style="position:absolute;left:36px;top:${96+i*98}px;width:760px;display:flex;gap:18px"><div style="flex:none;width:36px;height:36px;border-radius:50%;background:${c};color:#fff;font:700 21px/36px Inter;text-align:center;margin-top:3px">${sym}</div><div><div style="font:600 26px/1.25 Inter;color:#18222e">${r[0]}</div><div style="font:400 21px/1.35 Inter;color:#5b6672;margin-top:2px">${r[1]}</div></div></div>`).join('');
+scene('s8',S.s8,`
+<div class="abs kick" style="left:120px;top:130px" id="s8k">Stratégie · la mesure</div>
+<div class="abs ttl" id="s8t" style="left:120px;top:165px;font-size:66px;white-space:nowrap">Ce que le suivi dit, et ce qu’il ne dit pas</div>
+<div class="abs card" id="s8a" style="left:120px;top:275px;width:830px;height:500px"><div class="kick" style="position:absolute;left:36px;top:34px;color:#16a068">On sait mesurer</div>${col(ok,'#16a068','✓')}</div>
+<div class="abs card" id="s8b" style="left:970px;top:275px;width:830px;height:500px"><div class="kick" style="position:absolute;left:36px;top:34px;color:#d28a12">On ne prouve pas</div>${col(ko,'#d28a12','!')}</div>
+<div class="abs" id="s8g" style="left:120px;top:805px;width:1680px;height:76px;display:flex;gap:12px">
+  <div style="flex:1;background:#fbe6e1;border-radius:14px;padding:12px 22px"><div style="font:700 19px Inter;color:#b03a26;letter-spacing:.08em;text-transform:uppercase">Échec</div><div style="font:500 22px Inter">moins de 100 ventes ou de 400 inscrits</div></div>
+  <div style="flex:1;background:#fdf0d3;border-radius:14px;padding:12px 22px"><div style="font:700 19px Inter;color:#a8700b;letter-spacing:.08em;text-transform:uppercase">Rentable</div><div style="font:500 22px Inter">100 ventes : l’événement se paie</div></div>
+  <div style="flex:1;background:#dff3e8;border-radius:14px;padding:12px 22px"><div style="font:700 19px Inter;color:#11794d;letter-spacing:.08em;text-transform:uppercase">Réussite</div><div style="font:500 22px Inter">120 ventes et 480 nouveaux contacts</div></div></div>
+<div class="abs card" id="s8r" style="left:120px;top:910px;width:1680px;height:80px;padding:0 30px;display:flex;align-items:center;gap:20px"><span class="chip" style="background:#10263e;color:#fff">RGPD</span><span style="font:500 23px Inter">Case de consentement non cochée · désinscription dans chaque email · finalité et durée annoncées dans la politique de confidentialité</span></div>`);
+T('#s8k',t+.3,.6,{o:[0,1]});T('#s8t',t+.5,.9,{o:[0,1],y:[26,0]});
+T('#s8a',t+1.2,.8,{o:[0,1],y:[28,0]});
+T('#s8a .s8r',t+1.8,.5,{o:[0,1],x:[-20,0]},'out',.5);
+T('#s8b',t+5.2,.8,{o:[0,1],y:[28,0]});
+T('#s8b .s8r',t+5.8,.5,{o:[0,1],x:[-20,0]},'out',.5);
+T('#s8g',t+9,.8,{o:[0,1],y:[18,0]});T('#s8r',t+11,.8,{o:[0,1],y:[18,0]});
+}
+
+/* ============ S9 : conclusion ============ */
+{const t=S.s9[0];
+const L=[['Stratégie','Partir de l’objectif : 120 ventes, 480 contacts. Un canal, une raison d’être.'],['Fonctionnel','Une inscription simple, deux emails, un bon en caisse.'],['Technique','L’UTM choisit le formulaire, le formulaire remplit sa liste, Brevo envoie.']];
+scene('s9',S.s9,`
+<div class="abs ttl" id="s9t" style="left:150px;top:150px;font-size:112px;width:1000px">Un lien,<br>une liste<br>par chemin.</div>
+${L.map((l,i)=>`<div class="abs s9r" style="left:150px;top:${560+i*118}px;width:960px;display:flex;gap:24px;align-items:baseline"><span class="chip" style="flex:none;width:170px;text-align:center;background:#10263e;color:#fff">${l[0]}</span><span style="font:400 27px/1.35 Inter;color:#2b3846">${l[1]}</span></div>`).join('')}
+<div class="abs card" id="s9p" style="left:1230px;top:170px;width:540px;height:700px;overflow:hidden;border-radius:30px;transform:rotate(-1.4deg)"><img src="assets/photos/atelier.jpg" style="width:100%;height:100%;object-fit:cover"></div>
+<img class="abs" id="s9l" src="assets/logo-nuit.png" style="left:1590px;top:900px;width:130px">`);
+T('#s9t',t+.4,1,{o:[0,1],y:[34,0]});T('.s9r',t+1.6,.7,{o:[0,1],y:[18,0]},'out',.6);T('#s9p',t+.3,1.2,{o:[0,1],y:[50,0]});T('#s9l',t+2,.8,{o:[0,1]});
+}
+render(0);
+</script></body></html>
