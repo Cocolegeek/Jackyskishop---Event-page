@@ -1,0 +1,22 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>film</title>
+<style>
+@font-face{font-family:Fraunces;font-style:italic;font-weight:100 900;src:url(/repo/assets/fonts/fraunces-latin-opsz-italic.woff2) format("woff2")}
+*{box-sizing:border-box;margin:0;padding:0}html,body{width:1920px;height:1080px;overflow:hidden;background:#000;font-family:Inter,system-ui,sans-serif}
+#stage{position:relative;width:1920px;height:1080px;overflow:hidden;background:#000}
+#gl{position:absolute;left:0;top:0;z-index:1}
+#ui{z-index:5;position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;color:#fff}
+.it{position:absolute;white-space:nowrap}
+.ttl{font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:340;font-variation-settings:"opsz" 144;letter-spacing:-.02em;line-height:1;text-shadow:0 4px 40px rgba(0,0,0,.45)}
+.kick{font:600 22px Inter;letter-spacing:.28em;text-transform:uppercase;color:rgba(255,255,255,.78)}
+.lab{font:500 30px/1.3 Inter;color:rgba(255,255,255,.92)}
+.msk{overflow:hidden;display:block}.msk>span{display:block;will-change:transform}
+.chip{display:inline-block;font:600 19px Inter;letter-spacing:.12em;text-transform:uppercase;padding:8px 16px;border-radius:999px;background:rgba(255,255,255,.14);backdrop-filter:blur(8px);color:#fff}
+.ar{position:absolute;left:0;top:0;width:0;height:0}
+.ar .dt{position:absolute;left:-7px;top:-7px;width:14px;height:14px;border-radius:50%;background:var(--c);box-shadow:0 0 0 5px color-mix(in srgb,var(--c) 30%,transparent),0 0 24px var(--c)}
+.ar .ln{position:absolute;left:0;top:-1px;height:2px;background:var(--c);transform-origin:0 50%;width:0;box-shadow:0 0 12px var(--c)}
+.ar .bx{position:absolute;left:0;top:0;padding:14px 20px 16px;border-radius:16px;background:rgba(10,18,30,.72);border:1.5px solid color-mix(in srgb,var(--c) 70%,transparent);backdrop-filter:blur(10px);font:500 24px/1.3 Inter;color:#fff;white-space:nowrap;box-shadow:0 14px 40px rgba(0,0,0,.35)}
+.ar .bx b{display:block;font:700 30px Inter;color:var(--c);letter-spacing:-.01em;margin-bottom:2px}
+.ar .bx small{display:block;font:500 20px Inter;color:rgba(255,255,255,.72);margin-top:2px}
+</style></head><body><div id="stage"><div id="ui"></div></div>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+<script type="module" src="/src/main.js"></script></body></html>

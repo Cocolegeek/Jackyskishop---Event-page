@@ -1,0 +1,33 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>film v5</title>
+<style>
+@font-face{font-family:Fraunces;font-style:italic;font-weight:100 900;src:url(/repo/assets/fonts/fraunces-latin-opsz-italic.woff2) format("woff2")}
+:root{--encre:#10263e;--texte:#222f3d;--doux:#5b6672;--ligne:#e5e8eb;--fond2:#f6f7f8;
+ --email:#2f7de1;--seo:#14a37f;--influence:#8b5cf6;--social:#f0523d;--qr:#e8a317;--direct:#6b7785}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#fff;font-family:Inter,system-ui,sans-serif;color:var(--texte)}
+#stage{position:relative;width:1920px;height:1080px;overflow:hidden;background:#fff}
+#sky{position:absolute;inset:0;background:linear-gradient(180deg,#d6e4f2 0%,#e9f0f7 55%,#f6f9fc 100%);z-index:0}
+#gl{position:absolute;left:0;top:0;z-index:1}
+#bg{position:absolute;inset:0;z-index:2;background:#fff;overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(40px)}
+#ui{position:absolute;inset:0;z-index:5}
+.sc{position:absolute;inset:0;display:none}
+.el{position:absolute}
+.pill{display:inline-block;font:500 28px/1 Inter;color:var(--doux);padding:12px 26px;border:1.5px solid var(--ligne);border-radius:999px;background:#fff;white-space:nowrap}
+.h1{font:italic 350 150px/1.0 Fraunces,Georgia,serif;font-variation-settings:"opsz" 144;letter-spacing:-.015em;color:var(--encre)}
+.h2{font:italic 350 84px/1.05 Fraunces,Georgia,serif;font-variation-settings:"opsz" 144;letter-spacing:-.015em;color:var(--encre)}
+.h3{font:italic 350 56px/1.1 Fraunces,Georgia,serif;font-variation-settings:"opsz" 144;color:var(--encre)}
+.p{font:400 40px/1.38 Inter;color:var(--texte)}
+.p2{font:400 32px/1.4 Inter;color:var(--doux)}
+.b{font-weight:700;color:var(--encre)}
+.card{background:#fff;border:1.5px solid var(--ligne);border-radius:28px;box-shadow:0 10px 36px rgba(16,38,62,.09)}
+.navy{background:var(--encre);color:#fff;border-color:var(--encre)}
+.mono{font:500 28px/1 ui-monospace,Menlo,Consolas,monospace}
+.chip{display:inline-block;font:600 26px/1 Inter;padding:10px 18px;border-radius:12px;background:var(--fond2);color:var(--encre);white-space:nowrap}
+.dot{display:inline-block;border-radius:50%}
+.nm{font:italic 350 190px/1 Fraunces;font-variation-settings:"opsz" 144;letter-spacing:-.02em}
+.shot{position:absolute;overflow:hidden;border-radius:36px;box-shadow:0 20px 60px rgba(16,38,62,.18)}
+.shot img{width:100%;height:100%;object-fit:cover}
+</style></head><body><div id="stage"><div id="sky"></div><div id="bg"></div><div id="ui"></div></div>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+<script type="module" src="/src/main.js"></script></body></html>
